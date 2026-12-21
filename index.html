@@ -271,17 +271,26 @@ main .back{visibility:hidden}
 @media(max-width:860px){.js .fl{transform:translate3d(-70px,0,0)}.js .fr{transform:translate3d(70px,0,0)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv,.js .fl,.js .fr,.js .sc,.js .wipe,.js .wipe img,.js .words .w>i{opacity:1;transform:none;clip-path:none;transition:none}.hero video{display:none}.hero .vid{background:url(img/hero-poster.jpg) center/cover}}
 </style>
-<script>document.documentElement.classList.add('js')</script>
+<script>
+document.documentElement.classList.add('js');
+// a refresh always starts at the top, not at the old scroll position or menu section
+history.scrollRestoration='manual';
+if(performance.getEntriesByType('navigation')[0]?.type==='reload'){
+ if(/^#(top|services|sports|about|reviews|contact)$/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);
+ let touched=false;['touchstart','wheel','keydown','mousedown'].forEach(e=>addEventListener(e,()=>touched=true,{once:true,passive:true}));
+ addEventListener('load',()=>{if(!touched)scrollTo({top:0,behavior:'instant'})});
+}
+</script>
 </head>
 <body data-l="uk">
 <nav id="nav">
   <a class="brand" href="#top"><img src="img/logo.png" alt="">Your K9 Path</a>
   <div class="links" id="links">
     <a href="#services"><span class="uk">Послуги</span><span class="en">Services</span></a>
-    <a href="#about"><span class="uk">Про мене</span><span class="en">About</span></a>
-    <a href="#sports"><span class="uk">Спорт</span><span class="en">Sports</span></a>
-    <a href="#reviews"><span class="uk">Відгуки</span><span class="en">Reviews</span></a>
     <a href="#prices"><span class="uk">Ціни</span><span class="en">Prices</span></a>
+    <a href="#sports"><span class="uk">Спорт</span><span class="en">Sports</span></a>
+    <a href="#about"><span class="uk">Про мене</span><span class="en">About</span></a>
+    <a href="#reviews"><span class="uk">Відгуки</span><span class="en">Reviews</span></a>
     <a href="#contact"><span class="uk">Контакти</span><span class="en">Contact</span></a>
   </div>
   <div class="lang" role="group" aria-label="Language"><button id="l-uk" aria-pressed="true">UA</button><button id="l-en" aria-pressed="false">EN</button></div>
@@ -431,7 +440,8 @@ let anim=[];
 const watch=root=>{split(root);anim=[...document.querySelectorAll('.rv,.fl,.fr,.sc,.wipe,.words,.rise')];reveal()};
 function reveal(){const h=innerHeight;for(const el of anim){const r=el.getBoundingClientRect();if(!r.height)continue;
  if(el.classList.contains('rise')){const R=el.closest('.aboutph').getBoundingClientRect(),v=R.top<h*.75&&R.bottom>h*.3;if(v){const vt=Math.max(R.top,nav.getBoundingClientRect().bottom),vb=Math.min(R.bottom,h);el.style.top=Math.max(40,Math.min(R.height-40,(vt+vb)/2-R.top))+'px'}el.classList.toggle('in',v);el.classList.toggle('above',!v&&R.bottom<=h*.25);continue}
- const lim=(r.top+scrollY)<h*.5?0:h*.3,vis=r.top<h*.88&&r.bottom>lim;el.classList.toggle('in',vis);el.classList.toggle('above',!vis&&r.bottom<=lim)}}
+ const lim=(r.top+scrollY)<h*.5?0:h*.3,first=el.closest('.hero,.shero,.phead'),vis=(first||r.top<h*.88)&&r.bottom>lim; // first-screen items show without scrolling
+ el.classList.toggle('in',vis);el.classList.toggle('above',!vis&&r.bottom<=lim)}}
 // parallax for images marked .par
 const pars=()=>document.querySelectorAll('.par');
 let tick=false;
