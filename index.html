@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your K9 Path</title>
+<meta name="claude:search" content="Website for a dog trainer offering everyday obedience, nosework and sport training (IGP, search and rescue, tracking), online and in person. Opens with a full-screen video and booking buttons, then one scrolling page with about, prices, sports, locations and contacts, in Ukrainian and English. Black, white and warm orange, with sections that animate in on scroll.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500&family=Manrope:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#f2f2f2);--soft:light-dark(#5f5f5f,#a8a8a8);--alt:light-dark(#f6f4f1,#171717);--line:light-dark(#e6e3df,#2a2a2a);--or:#d9772b;--blk:#0e0e0e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Manrope,system-ui,sans-serif;overflow-x:clip}
+body[data-l=uk] .en,body[data-l=en] .uk{display:none}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:500;line-height:1.08;margin:0 0 .45em;letter-spacing:.01em}
+h1{font-size:clamp(40px,5.6vw,72px)}h2{font-size:clamp(32px,3.8vw,48px)}h3{font-size:24px;font-weight:400}
+p{margin:0 0 1em;max-width:60ch}
+.band{padding-block:clamp(56px,8vw,120px);padding-inline:max(5vw,16px);overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto}
+.lead{font-size:18px;color:var(--soft)}
+.tag{color:var(--or);font-weight:700;font-size:15px;margin-bottom:10px;display:block}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:10;display:flex;align-items:center;gap:22px;padding:14px max(5vw,16px);color:#fff;transition:background .3s,padding .3s}
+nav.solid{background:#0e0e0ef2;padding-block:8px}
+nav .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:500 21px Oswald,sans-serif;margin-right:auto}
+nav .brand img{width:40px;height:40px;border-radius:50%}
+nav .links{display:flex;gap:24px}
+nav .links a{text-decoration:none;font-size:15px;font-weight:600;padding:10px 0;opacity:.9}
+nav .links a:hover{color:var(--or);opacity:1}
+.lang{display:flex;gap:2px}
+.lang button{background:none;border:0;color:#fff;font:700 14px Manrope,sans-serif;padding:0 8px;min-height:44px;cursor:pointer;opacity:.55}
+.lang button[aria-pressed=true]{opacity:1;color:var(--or)}
+#menu{display:none;background:none;border:0;color:#fff;font:600 15px Manrope,sans-serif;min-height:44px;padding:0 4px;cursor:pointer}
+@media(max-width:860px){
+ #menu{display:block}
+ nav .links{display:none;position:absolute;top:100%;left:0;right:0;background:#0e0e0ef7;flex-direction:column;gap:0;padding:8px max(5vw,16px) 18px}
+ nav.open .links{display:flex}
+ nav.open{background:#0e0e0ef7}
+ nav .links a{padding:12px 0;font-size:17px}
+}
+
+/* hero */
+.hero{position:relative;min-height:100svh;background:var(--blk);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:stretch}
+.hero .txt{display:flex;flex-direction:column;justify-content:center;padding:110px max(5vw,16px) 60px}
+.hero .txt p{color:#d6d6d6;font-size:18px}
+.hero .vid{height:100svh;aspect-ratio:9/16;position:relative}
+.hero video{width:100%;height:100%;object-fit:cover}
+.hero .vid::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0e0e0e 0,#0e0e0e00 30%);z-index:1}
+@media(max-width:860px){
+ .hero{grid-template-columns:1fr}
+ .hero .vid{position:absolute;inset:0;height:100%;aspect-ratio:auto}
+ .hero .vid::before{background:linear-gradient(180deg,#0e0e0e66 0,#0e0e0e00 28%,#0e0e0ecc 58%,#0e0e0ef5 100%)}
+ .hero .txt{position:relative;z-index:2;justify-content:flex-end;padding-bottom:48px}
+}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:2px;font-weight:700;text-decoration:none;border:1.5px solid currentColor;transition:background .2s,color .2s}
+.btn.main{background:var(--or);border-color:var(--or);color:#fff}
+.btn.main:hover{background:#c0641f;border-color:#c0641f}
+.btn.line:hover{background:#ffffff1a}
+a:focus-visible,button:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+.scrollhint{position:absolute;left:max(5vw,16px);bottom:22px;font-size:13px;color:#bdbdbd;z-index:2}
+@media(max-width:860px){.scrollhint{display:none}}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,6vw,90px);align-items:center}
+.about img{width:100%}
+@media(max-width:860px){.about{grid-template-columns:1fr}}
+.dogs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px;margin-top:28px;border-top:1px solid var(--line);padding-top:24px}
+.dogs b{font:500 24px Oswald,sans-serif;display:block}
+.dogs span{color:var(--soft)}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:clamp(48px,6vw,80px)}
+@media(max-width:700px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* services */
+.svc{background:var(--alt)}
+.svchead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:36px}
+.rows{border-top:1px solid var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr);gap:20px 48px;padding:32px 0;border-bottom:1px solid var(--line)}
+@media(max-width:760px){.row{grid-template-columns:1fr}}
+.row h3{margin-bottom:6px}
+.row .who{color:var(--soft);font-size:15.5px}
+.price{list-style:none;padding:0;margin:0}
+.price li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:8px 0}
+.price li+li{border-top:1px dashed var(--line)}
+.price small{display:block;color:var(--soft);font-size:13.5px}
+.price b{font:400 24px Oswald,sans-serif;white-space:nowrap}
+.extras{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:28px;margin-top:48px}
+.extras b{display:block;font:500 19px Oswald,sans-serif;margin-bottom:4px}
+.extras span{color:var(--soft);font-size:15px}
+
+/* sports */
+.sports{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:36px}
+@media(max-width:900px){.sports{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sport{position:relative;display:block;text-decoration:none;overflow:hidden;background:var(--blk);color:#fff}
+.sport img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .6s,opacity .3s;opacity:.85}
+.sport:hover img{transform:scale(1.04);opacity:1}
+
+/* where */
+.where{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0;margin-top:32px;border-top:1px solid var(--ink)}
+.where div{padding:22px 20px 22px 0;border-bottom:1px solid var(--line)}
+.where b{font:500 22px Oswald,sans-serif;display:block}
+.where span{color:var(--soft)}
+
+/* course */
+.course{text-align:center}
+.course p{margin-inline:auto}
+.course .btns{justify-content:center}
+.course .btn{color:var(--ink)}
+
+/* contact */
+.contact{background:var(--blk);color:#fff}
+.contact .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+@media(max-width:860px){.contact .grid{grid-template-columns:1fr}}
+.contact p{color:#cfcfcf}
+.phone{font:400 clamp(30px,4vw,44px) Oswald,sans-serif;color:var(--or);text-decoration:none;display:inline-block;margin:6px 0 4px}
+.clinks{display:grid;gap:10px}
+.clinks a{display:flex;justify-content:space-between;align-items:center;min-height:56px;border-bottom:1px solid #333;text-decoration:none;font-weight:600;font-size:18px}
+.clinks a:hover{color:var(--or)}
+.clinks a::after{content:"→";color:var(--or)}
+footer{background:var(--blk);color:#8d8d8d;font-size:13.5px;padding:20px max(5vw,16px) 28px;border-top:1px solid #222}
+
+/* sport view */
+.view[hidden]{display:none}
+.shero{background:var(--blk);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;padding-top:110px}
+.shero img{max-height:78vh;margin-inline:auto}
+.shero p{color:#d6d6d6}
+@media(max-width:860px){.shero{grid-template-columns:1fr}}
+.back{color:var(--or);font-weight:700;text-decoration:none;display:inline-block;margin-bottom:14px;min-height:44px;padding-top:10px}
+main .back{visibility:hidden}
+#backbar{position:fixed;left:0;right:0;z-index:9;background:#0e0e0ef0;padding:6px max(5vw,16px) 8px;display:none}
+#backbar.on{display:block}
+#backbar a{color:var(--or);font-weight:700;text-decoration:none;display:inline-block;padding:6px 0}
+.gal{columns:3 260px;column-gap:12px}
+.gal img{width:100%;margin-bottom:12px;break-inside:avoid}
+
+/* services overview */
+.svcgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:clamp(24px,3vw,40px);margin-top:40px}
+.svcgrid .it img{width:100%;aspect-ratio:2/3;object-fit:cover}
+.svcgrid .it{position:relative}
+.svcgrid .cap{position:absolute;left:0;right:0;bottom:0;background:#0e0e0ea6;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;padding:16px 18px 18px;z-index:2}
+.svcgrid h3{margin:0 0 6px;color:#fff}
+.svcgrid p{color:#ddd;font-size:15.5px;margin:0}
+.more{display:flex;justify-content:center;margin-top:48px}
+/* dogs */
+.dogrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,90px);align-items:center}
+.dogrow+.dogrow{margin-top:clamp(56px,8vw,110px)}
+.dogrow.flip>:first-child{order:2}
+.dogrow .ph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.dogrow .ph div:nth-child(2){margin-top:22%}
+.dogrow img{width:100%}
+.dogrow h3{font-size:clamp(40px,5vw,64px);font-weight:500;margin-bottom:.2em}
+.dogrow .sub{color:var(--or);font-weight:700;margin-bottom:14px;display:block}
+@media(max-width:760px){.dogrow{grid-template-columns:1fr}.dogrow.flip>:first-child{order:0}}
+/* reviews */
+.revs{display:flex;gap:20px;margin-top:36px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:thin;scrollbar-color:var(--or) transparent}
+.revs>*{flex:0 0 min(78vw,300px);scroll-snap-align:start}
+.revs img{width:100%;height:auto;display:block}
+.rq{margin:0;border:1px solid var(--line);border-left:3px solid var(--or);padding:24px;font-size:16px;line-height:1.6;align-self:stretch}
+.revs .ph{border:1.5px dashed var(--line);padding:28px;color:var(--soft);min-height:180px;display:flex;align-items:center}
+/* inner pages */
+.phead{background:var(--blk);color:#fff;padding-top:96px;padding-bottom:clamp(12px,2vw,24px)!important}.phead h1{font-size:clamp(24px,2.8vw,36px)}.phead p{margin-bottom:0}
+.phead p{color:#cfcfcf}
+
+/* prices page */
+.pslide{padding-top:64px}
+.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;height:min(72vh,720px)}
+.car::-webkit-scrollbar{display:none}
+.car{gap:6px}
+.sl{flex:0 0 calc((100% - 12px)/3);scroll-snap-align:start;min-width:0}
+.sl img{height:100%;width:100%;object-fit:cover}
+@media(max-width:760px){.sl{flex-basis:100%}}
+.carbar{display:flex;align-items:center;gap:16px;padding:14px max(5vw,16px) 0;color:#bbb;font-size:14px}
+.carbar button{background:none;border:1px solid #444;color:#fff;min-width:44px;min-height:44px;cursor:pointer;font-size:18px}
+.carbar button:hover{border-color:var(--or);color:var(--or)}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,90px);align-items:center}
+.prow+.prow{margin-top:clamp(64px,9vw,130px)}
+.prow.flip>:first-child{order:2}
+.prow img{width:100%;max-height:80vh;object-fit:cover}
+.prow .price{margin-top:18px;border-top:1px solid var(--ink)}
+@media(max-width:760px){.prow{grid-template-columns:1fr}.prow.flip>:first-child{order:0}}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:32px;margin-top:40px}
+.steps em{display:block;font:400 56px Oswald,sans-serif;font-style:normal;color:var(--or);line-height:1}
+.steps b{display:block;font:500 22px Oswald,sans-serif;margin:10px 0 6px}
+.steps span{color:var(--soft)}
+.sqgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.sqgrid img{width:100%;aspect-ratio:2/3;object-fit:cover}
+@media(max-width:700px){.sqgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cta{position:relative;min-height:70vh;display:grid;place-items:center;color:#fff;text-align:center;overflow:hidden;background:#000}
+.cta>.wipe{position:absolute;inset:0}
+.cta>.wipe img{width:100%;height:100%;object-fit:cover;opacity:.55}
+.cta .ctxt{position:relative;padding:40px 16px}
+.cta .btns{justify-content:center}
+
+.pname{background:var(--blk);color:#fff;text-align:center;padding:clamp(18px,2.5vw,32px) 16px}
+.pname>span{display:block;color:var(--or);font:400 20px Oswald,sans-serif;margin-bottom:8px}
+.pname h2{margin:0;font-size:clamp(20px,2.5vw,32px)}
+.pbg{position:relative;min-height:85svh;display:flex;align-items:center;overflow:hidden;padding:clamp(24px,4vw,64px) max(5vw,16px)}
+.pbg .bgimg{position:absolute;left:0;top:-5%;bottom:auto;width:100%;height:110%;object-fit:cover;max-width:none}
+.pbg .panel{position:relative;width:min(100%,560px);background:#0e0e0ea6;color:#fff;--soft:#c9c9c9;--line:#ffffff30;--ink:#fff;padding:clamp(22px,3vw,36px);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.pbg.right{justify-content:flex-end}
+.pbg .panel>:last-child{margin-bottom:0}.pbg .panel .btn:not(.main){color:#fff}.pbg .panel .btns{margin-top:18px}
+.pbg .price{border-top:0}
+@media(min-width:861px){.pbg .panel{width:min(46%,560px)}}
+@media(min-width:861px){.pbg.raiju{align-items:flex-end}.pbg.raiju .panel{width:min(36%,460px)}}
+@media(min-width:861px){.pbg.narrow .panel{width:min(36%,460px)}}
+@media(min-width:861px){.pbg.xnarrow .panel{width:min(29%,380px)}}
+@media(max-width:520px){.pbg.topm{align-items:flex-start;padding-top:24px}}
+.sport .lbl{position:absolute;inset:0;display:grid;place-items:center;background:#00000033}
+.sport .lbl b{font:500 clamp(22px,2.4vw,30px) Oswald,sans-serif;border:2px solid #fff;padding:10px 22px;text-align:center;margin:0 12px}
+.aboutph{position:relative;display:grid;place-items:center;overflow:hidden;background:var(--blk)}
+.aboutph>.wipe{width:100%}
+.aboutph img{width:100%;height:min(100svh,900px);object-fit:cover}
+.aboutph .rise{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.js .aboutph .rise{transform:translate(-50%,50vh);opacity:0;transition:transform 1.4s cubic-bezier(.16,1,.3,1),opacity 1.2s}
+.js .aboutph .rise.in{transform:translate(-50%,-50%);opacity:1}
+.js .aboutph .rise.above{transform:translate(-50%,-50vh)}
+.dogname{font-size:clamp(40px,5vw,64px);margin-bottom:.2em}
+.dogbg .sub{color:var(--or);font-weight:700;margin-bottom:14px;display:block}
+.pbg{background:var(--alt)}
+
+@media(max-width:860px) and (min-width:521px){.pbg .panel{width:min(60%,440px)}}
+@media(max-width:520px){.pbg{align-items:flex-end;min-height:92svh;padding:16px}.pbg .panel{width:100%;padding:22px}}
+.bgblur{display:none}
+@media(min-width:861px){.pbg.port .bgblur{display:block;position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(28px) brightness(.55);max-width:none}
+.pbg.port .bgimg{object-fit:contain;top:3%;height:94%;object-position:6% 50%!important}
+.pbg.port:not(.right) .bgimg{object-position:94% 50%!important}}
+#totop{position:fixed;right:20px;bottom:20px;z-index:60;width:36px;height:36px;border:1.5px solid var(--or);border-radius:0;background:transparent;color:var(--or);font-size:18px;line-height:32px;padding:0;text-align:center;cursor:pointer;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .3s,transform .3s,background .2s}
+#totop.on{opacity:1;transform:none;pointer-events:auto}
+#totop:hover{background:#e07b2a22}
+.rform{margin-top:48px;max-width:760px;display:grid;gap:16px}
+.rform h3{margin:0}
+.rform .rrow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:600px){.rform .rrow{grid-template-columns:1fr}}
+.rform label{display:grid;gap:6px;font-size:14px;color:var(--soft)}
+.rform input,.rform textarea{font:inherit;font-size:16px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:2px;padding:12px 14px;width:100%;box-sizing:border-box}
+.rform input:focus,.rform textarea:focus{outline:none;border-color:var(--or)}
+.rform .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.rform .btn{justify-self:start;cursor:pointer;font:inherit;font-weight:700}
+.rmsg{margin:0;min-height:1.5em}
+.rq small{display:block;margin-top:12px;color:var(--soft);font-size:14px}
+.divider{height:8px;background:#fff}
+.aboutph::after{content:"";position:absolute;inset:0;background:#000;opacity:0;transition:opacity 1.2s ease;pointer-events:none;z-index:1}
+.aboutph:has(.rise.in)::after{opacity:.4}
+.aboutbtn{z-index:2;color:#fff;text-decoration:none;font:500 clamp(24px,2.8vw,36px) Oswald,sans-serif;border:2px solid #fff;padding:14px 34px;white-space:nowrap}
+.aboutbtn:hover{background:#ffffff1f}
+.pname .pars{color:#c9c9c9;margin:8px auto 0;max-width:none}
+/* scroll animation */
+.js .rv{opacity:0;transform:translate3d(0,90px,0);transition:opacity 1s ease,transform 1.2s cubic-bezier(.16,1,.3,1)}
+.js .fl{opacity:0;transform:translate3d(-140px,0,0);transition:opacity 1s ease,transform 1.3s cubic-bezier(.16,1,.3,1)}
+.js .fr{opacity:0;transform:translate3d(140px,0,0);transition:opacity 1s ease,transform 1.3s cubic-bezier(.16,1,.3,1)}
+.js .sc{opacity:0;transform:scale(.82);transition:opacity 1s ease,transform 1.3s cubic-bezier(.16,1,.3,1)}
+.js .rv.above{transform:translate3d(0,-90px,0)}.js .sc.above{transform:scale(.82)}
+.js .wipe.above{clip-path:inset(0 0 0 100%)}.js .wipe.up.above{clip-path:inset(0 0 100% 0)}
+.js .words.above .w>i{transform:translateY(-110%)}
+.js .in.rv,.js .in.fl,.js .in.fr,.js .in.sc{opacity:1;transform:none}
+.wipe{overflow:hidden}
+.js .wipe{clip-path:inset(0 100% 0 0);transition:clip-path 1.5s cubic-bezier(.77,0,.18,1)}
+.js .wipe.up{clip-path:inset(100% 0 0 0)}
+.js .wipe img{transform:scale(1.35);transition:transform 2.2s cubic-bezier(.16,1,.3,1)}
+.js .wipe.in,.js .wipe.up.in{clip-path:inset(0 0 0 0)}.js .wipe.in img:not(.par){transform:scale(1)}
+.js .words .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+.js .words .w>i{display:inline-block;font-style:normal;transform:translateY(110%);transition:transform 1s cubic-bezier(.16,1,.3,1)}
+.js .words.in .w>i,.js .stay .words.above .w>i{transform:none!important}
+.js .d1{transition-delay:.15s}.js .d2{transition-delay:.3s}.js .d3{transition-delay:.45s}.js .d4{transition-delay:.6s}
+.js .wipe.in img.par{transition:none}
+@media(max-width:860px){.js .fl{transform:translate3d(-70px,0,0)}.js .fr{transform:translate3d(70px,0,0)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv,.js .fl,.js .fr,.js .sc,.js .wipe,.js .wipe img,.js .words .w>i{opacity:1;transform:none;clip-path:none;transition:none}.hero video{display:none}.hero .vid{background:url(img/hero-poster.jpg) center/cover}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body data-l="uk">
+<nav id="nav">
+  <a class="brand" href="#top"><img src="img/logo.png" alt="">Your K9 Path</a>
+  <div class="links" id="links">
+    <a href="#services"><span class="uk">Послуги</span><span class="en">Services</span></a>
+    <a href="#about"><span class="uk">Про мене</span><span class="en">About</span></a>
+    <a href="#sports"><span class="uk">Спорт</span><span class="en">Sports</span></a>
+    <a href="#reviews"><span class="uk">Відгуки</span><span class="en">Reviews</span></a>
+    <a href="#prices"><span class="uk">Ціни</span><span class="en">Prices</span></a>
+    <a href="#contact"><span class="uk">Контакти</span><span class="en">Contact</span></a>
+  </div>
+  <div class="lang" role="group" aria-label="Language"><button id="l-uk" aria-pressed="true">UA</button><button id="l-en" aria-pressed="false">EN</button></div>
+  <button id="menu" aria-expanded="false" aria-controls="links"><span class="uk">Меню</span><span class="en">Menu</span></button>
+</nav>
+
+<main id="home" class="view">
+<section class="hero" id="top">
+  <div class="txt">
+    <span class="tag fl"><span class="uk">Ірина Швець · кінолог</span><span class="en">Iryna Shvets · dog trainer</span></span>
+    <h1 class="words"><span class="uk">Ваш шлях разом починається тут</span><span class="en">Your path together starts here</span></h1>
+    <p class="rv d2"><span class="uk">Побутова та спортивна слухняність, слідова робота, ноузворк. Офлайн у Києві та онлайн.</span><span class="en">Everyday and sport obedience, tracking, nosework. In person in Kyiv and online.</span></p>
+    <div class="btns rv d3">
+      <a class="btn main" href="#contact"><span class="uk">Записатися</span><span class="en">Book a session</span></a>
+      <a class="btn line" href="#prices"><span class="uk">Ціни</span><span class="en">Prices</span></a>
+    </div>
+  </div>
+  <div class="vid"><video src="img/hero.mp4" poster="img/hero-poster.jpg" autoplay muted loop playsinline aria-label="Iryna playing with Natsu in a sunny meadow"></video></div>
+  <span class="scrollhint"><span class="uk">Гортайте вниз</span><span class="en">Scroll down</span> ↓</span>
+</section>
+
+<section class="band" id="services"><div class="wrap">
+  <h2 class="words"><span class="uk">Чим я можу допомогти</span><span class="en">How I can help</span></h2>
+  <div class="svcgrid" id="svcgrid"></div>
+  <div class="more sc"><a class="btn main" href="#prices"><span class="uk">Дивитися ціни</span><span class="en">See prices</span></a></div>
+</div></section>
+
+<section class="band svc" id="sports"><div class="wrap">
+  <h2 class="words"><span class="uk">Підготовка до змагань</span><span class="en">Competition preparation</span></h2>
+  <div class="sports" id="sportlist"></div>
+</div></section>
+
+<section class="aboutph" id="about">
+  <div class="wipe"><img class="par" src="img/aboutball.jpg" style="object-position:50% 56%" alt="Iryna playing with her dog"></div>
+  <a class="aboutbtn rise" href="#about-me"><span class="uk">Більше про мене</span><span class="en">More about me</span></a>
+</section>
+
+<section class="band" id="reviews"><div class="wrap">
+  <h2 class="words"><span class="uk">Що кажуть учні</span><span class="en">What students say</span></h2>
+  <div class="revs" id="revs">
+    <div class="ph rv d0"><span class="uk">Тут будуть відгуки ваших клієнтів.</span><span class="en">Client reviews go here.</span></div>
+    <div class="ph rv d1"><span class="uk">Тут будуть відгуки ваших клієнтів.</span><span class="en">Client reviews go here.</span></div>
+    <div class="ph rv d2"><span class="uk">Тут будуть відгуки ваших клієнтів.</span><span class="en">Client reviews go here.</span></div>
+    <div class="ph rv d0"><span class="uk">Тут будуть відгуки ваших клієнтів.</span><span class="en">Client reviews go here.</span></div>
+  </div>
+  <form class="rform rv" id="rform" novalidate>
+    <h3><span class="uk">Залишити відгук</span><span class="en">Leave a review</span></h3>
+    <div class="rrow"><label><span class="uk">Ваше ім'я</span><span class="en">Your name</span><input name="name" maxlength="80" required></label>
+    <label><span class="uk">Собака (необов'язково)</span><span class="en">Dog (optional)</span><input name="dog" maxlength="80"></label></div>
+    <label><span class="uk">Відгук</span><span class="en">Review</span><textarea name="text" rows="5" maxlength="2000" required></textarea></label>
+    <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn main" type="submit"><span class="uk">Надіслати</span><span class="en">Send</span></button>
+    <p class="rmsg" id="rmsg" aria-live="polite"></p>
+  </form>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap grid">
+  <div>
+    <span class="tag fl"><span class="uk">Контакти</span><span class="en">Contact</span></span>
+    <h2 class="words"><span class="uk">Записатися або поставити питання</span><span class="en">Book or ask a question</span></h2>
+    <p class="fl d1"><span class="uk">Розкажіть коротко про собаку і що хочете змінити. Заняття біля м. Деміївська, у парку ВДНГ, у Гнідині, з виїздом до вас або онлайн.</span><span class="en">Tell me briefly about your dog and what you'd like to work on. Sessions near Demiivska metro, in VDNH park, in Hnidyn, at your place or online.</span></p>
+      </div>
+  <div class="clinks">
+    <a class="fr" href="https://t.me/+380688073755">Telegram</a>
+    <a class="fr d1" href="https://wa.me/380688073755">WhatsApp</a>
+    <a class="fr d2" href="https://www.instagram.com/your_k9_path/">Instagram · @your_k9_path</a>
+  </div>
+</div></section>
+</main>
+
+<main id="prices" class="view" hidden></main>
+<main id="sport" class="view" hidden></main>
+
+
+<script>
+{
+const T=(uk,en)=>`<span class="uk">${uk}</span><span class="en">${en}</span>`;
+const $=id=>document.getElementById(id);
+const fp={prw_obed2:'50% 62%',prw_nose:'52% 50%',prw_sport2:'50% 50%',prw_sar:'50% 40%',autumn1:'62% 45%',sit:'52% 55%',heel1:'62% 50%',sarcomp2:'45% 55%',bite2:'50% 45%',helper1:'72% 50%',heel2:'58% 50%'};
+
+
+const svc=[
+ {img:'walk',t:T('Побутова слухняність','Everyday obedience'),d:T('Щаслива та слухняна собака вдома і на вулиці, комфортні прогулянки, виправлення небажаної поведінки, підготовка до приїзду цуценя, повний супровід.','A happy, well-behaved dog at home and outside, comfortable walks, fixing unwanted behaviour, preparing for a new puppy, full support.')},
+ {img:'nosecar',fp:'42% 50%',t:T('Ноузворк','Nosework'),d:T('Пошук запахів для собак будь-якого віку, породи та характеру.','Scent work for dogs of any age, breed and character.')},
+ {img:'sportheel3',fp:'55% 50%',t:T('Спортивна підготовка','Sport training'),d:T('Слухняність (BH/VT, IBGH, IGP, SAR), слідова робота, підготовка до захисту.','Obedience (BH/VT, IBGH, IGP, SAR), tracking, protection preparation.')},
+ {img:'sarsend',fp:'20% 50%',t:T('Пошуково-рятувальні тренування','Search and rescue'),d:T('Групові тренування SAR.','Group SAR training.')},
+];
+$('svcgrid').innerHTML=svc.map((c,i)=>`<div class="it"><div class="wipe up d${i}"><img src="img/${c.img}.jpg" style="object-position:${c.fp||'50% 50%'}" alt="" loading="lazy"></div><div class="cap rv d${i+1}"><h3>${c.t}</h3><p>${c.d}</p></div></div>`).join('');
+
+const std=[[T('Одне заняття','One session'),T('офлайн або онлайн, + тиждень підтримки','in person or online, + a week of support'),'1500'],[T('Абонемент на 4 заняття','4-session pass'),T('дійсний 4 тижні','valid 4 weeks'),'5200'],[T('Абонемент на 8 занять','8-session pass'),T('дійсний 5 тижнів','valid 5 weeks'),'9800']];
+const cards=[
+ {t:T('Побутова слухняність','Everyday obedience'),w:'',p:std},
+ {t:T('Ноузворк','Nosework'),w:'',p:std},
+ {t:T('Спортивна слухняність і слід','Sport obedience and tracking'),w:T('Спортивна слухняність (BH/VT, IBGH, IGP, SAR) та слідова робота.','Sport obedience (BH/VT, IBGH, IGP, SAR) and tracking.'),
+  p:[[T('Одне заняття','One session'),T('офлайн або онлайн, + тиждень підтримки','in person or online, + a week of support'),'1200'],[T('Абонемент на 4 заняття','4-session pass'),T('дійсний 4 тижні','valid 4 weeks'),'4200'],[T('Абонемент на 8 занять','8-session pass'),T('дійсний 5 тижнів','valid 5 weeks'),'8000']]},
+ {t:T('Пошуково-рятувальні тренування','Search and rescue training'),w:T('Групові тренування SAR.','Group SAR training.'),
+  p:[[T('Одне групове заняття','One group session'),T('абонементи не передбачені','no passes'),'400']]}
+];
+const extras=[
+ [T('Друга собака','Second dog'),T('на тому ж занятті: +200 грн','in the same session: +200 UAH')],
+ [T('Експрес-заняття','Express session'),T('до 20 хвилин, 60% від вартості повного заняття, і в абонементах теж','up to 20 minutes, 60% of a full session, passes included')],
+ [T('Кілька собак','Several dogs'),T('повні заняття з кількома собаками: індивідуальні умови','full sessions with more than one dog: individual terms')],
+ [T('Спорт + ноузворк','Sport + nosework'),T('спільні абонементи: індивідуальні умови','combined passes: individual terms')],
+ [T('Виїзд і зал','Travel and hall'),T('виїзд по Києву та області або заняття в залі обговорюються окремо','travel across Kyiv and the region, or hall sessions, arranged separately')]
+];
+const where=[[T('Деміївська','Demiivska'),T('біля станції метро','near the metro station')],[T('Парк ВДНГ','VDNH park'),T('Київ','Kyiv')],[T('Гнідин','Hnidyn'),T('Київська область','Kyiv region')],[T('Виїзд до вас','At your place'),T('Київ та область, за домовленістю','Kyiv and region, by arrangement')],[T('Онлайн','Online'),T('з будь-якої точки світу','from anywhere')]];
+const slides=['yellow','igp1','tug','look','sarforest','walk','igp2','stand','sarcomp'];
+const svcImg=['prw_obed2','prw_nose','prw_sport2','prw_sar'];
+const svcSide=[' topm',' right narrow',' right narrow xnarrow',' narrow'];
+const steps=[[T('Напишіть мені','Message me'),T('у Telegram, WhatsApp або Instagram. Розкажіть про собаку і що хочете змінити.','on Telegram, WhatsApp or Instagram. Tell me about your dog and your goals.')],
+ [T('Заняття','The session'),T('офлайн на одній з локацій, з виїздом до вас або онлайн.','in person at one of the locations, at your place, or online.')],
+ [T('Тиждень підтримки','A week of support'),T('після заняття я на зв\'язку в месенджері, щоб відповісти на питання.','after the session I stay in touch by messenger to answer questions.')],
+ [T('Абонемент','A pass'),T('для стабільного результату: 4 або 8 занять за вигіднішою ціною.','for steady progress: 4 or 8 sessions at a better price.')]];
+const pricesHTML=`<section class="phead"><div class="wrap" style="padding:0 max(5vw,16px) 64px"><a class="back" href="#services">← ${T('На головну','Back to home')}</a><h1 class="words">${T('Заняття і ціни','Training and prices')}</h1><p class="rv d2">${T('Кожне заняття можна провести офлайн або онлайн. Після заняття тиждень підтримки в месенджері.','Every session can be in person or online, with a week of messenger support afterwards.')}</p></div></section>
+ ${cards.map((c,i)=>`<section class="pname"><h2 class="words">${c.t}</h2></section>
+ <section class="pbg${svcSide[i]}"><img class="bgimg par" style="object-position:${fp[svcImg[i]]||'50% 50%'}" src="img/${svcImg[i]}.jpg" alt="" loading="lazy"><div class="panel ${svcSide[i].includes('right')?'fr':'fl'}">${c.w?`<p style="color:var(--soft);margin-bottom:6px">${c.w}</p>`:''}<ul class="price">${c.p.map(r=>`<li><span>${r[0]}<small>${r[1]}</small></span><b>${r[2]} грн</b></li>`).join('')}</ul><div class="btns"><a class="btn main" href="#contact">${T('Записатися','Book a session')}</a></div></div></section>`).join('')}
+ <section class="band svc"><div class="wrap"><span class="tag fl">${T('Як це працює','How it works')}</span><h2 class="words">${T('Від першого повідомлення до результату','From first message to results')}</h2>
+ <div class="steps">${steps.map((s,i)=>`<div class="rv d${i}"><em>${i+1}</em><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div></div></section>
+
+ <section class="band svc"><div class="wrap"><h2 class="words">${T('Особливі умови','Special terms')}</h2>
+ <div class="extras">${extras.map((e,i)=>`<div class="rv d${i%4}"><b>${e[0]}</b><span>${e[1]}</span></div>`).join('')}</div>
+ <h2 class="words" style="margin-top:72px">${T('Де проходять заняття','Where we train')}</h2>
+ <div class="where">${where.map((w,i)=>`<div class="rv d${i%4}"><b>${w[0]}</b><span>${w[1]}</span></div>`).join('')}</div></div></section>
+ <section class="cta"><div class="wipe"><img class="par" src="img/play.jpg" alt=""></div><div class="ctxt"><h2 class="words">${T('Готові почати?','Ready to start?')}</h2><div class="btns sc d2"><a class="btn main" href="#contact">${T('Записатися','Book a session')}</a></div></div></section>`;
+
+const sports={
+ igp:{n:'IGP',s:T('Слухняність, слід і захист','Obedience, tracking and protection'),img:'igp2',tile:'helper3',
+  d:T('IGP — міжнародний спорт для робочих собак, що складається із трьох розділів: слідова робота, слухняність і захист. Допомагаю підготуватися до іспитів і змагань, побудувати мотивацію і чисту техніку. Постійно продовжую вдосконалювати власні навички, переймати досвід провідних спортсменів світу, навчаюся роботі фігуранта, щоб мати змогу давати своїм учням глибші знання.','IGP is an international sport for working dogs with three phases: tracking, obedience and protection. I help teams prepare for trials and competitions and build motivation and clean technique. I keep improving my own skills, learn from the world’s leading competitors, and am training in helper work so I can give my students deeper knowledge.'),
+  g:['igp1','igp3','helper1','helper2','helper4','helper5','helper6','bite2','bite1','heel3']},
+ sar:{n:'SAR',s:T('Пошуково-рятувальна робота','Search and rescue'),img:'sarforest',
+  d:T('Пошуково-рятувальний кінологічний спорт: пошук людей на місцевості, під завалами та по сліду. Має також розділ перевірки слухняності та спритності. Регулярно приймаю участь у змаганнях з власними собаками, та продовжую поглиблювати знання відвідуючи тренінги та семінари, співпрацюючи з волонтерами-пошуковцями різних країн світу. Пошукові тренування - це командна і часто непроста робота. Але надзвичайно важлива та відповідальна!','Search and rescue dog sport: finding people in open terrain, under rubble and by tracking. It also includes an obedience and agility test. I regularly compete with my own dogs and keep deepening my knowledge through trainings and seminars, working with search volunteers from different countries. Search training is teamwork and often hard work, but it is extremely important and responsible!'),
+  g:['sarcomp','sarcomp2','sareval','sarteam','sartunnel','sarrun','sarsend']},
+ nosework:{n:T('Ноузворк','Nosework'),s:T('Пошук запахів','Scent work'),img:'prw_nose',tile:'nosecar2',tfp:'80% 50%',
+  d:T('Ноузворк - це пошук спецій. Завжди захоплювалися роботою собак детекторів? Але не знали, що шукати може будь-яка собака? Тоді у мене для вас гарна новина! Пошук спецій підходить майже кожній собаці: це робота для носа і голови. Але крім того, він також про побудову контакту з собакою, вміння читати її поведінку та дослухатися до неї.','Nosework is searching for spices. Have you always admired detection dogs, but didn’t know that any dog can learn to search? Then I have good news for you! Spice search suits almost every dog: it is work for the nose and the head. Beyond that, it is also about building connection with your dog, learning to read its behaviour and listen to it.'),
+  g:['nosecar2','nose_hall','nose_carkim','nose_chair2']},
+ tracking:{n:T('Слідова робота','Tracking'),s:T('Робота по сліду людини','Following a human track'),img:'trackstart',tile:'trackfield',tfp:'50% 100%',
+  d:T('Слідова робота - це навчання собаки йти по запаховому сліду людини. Вона може бути як частиною інших нормативів (IGP та SAR), так і самостійним нормативом. Займатися слідовою роботою можуть собаки різного віку та порід. Багато про цей норматив можна дізнатися з мого інстаграму, або записавшись на заняття!','Tracking means teaching a dog to follow a person’s scent track. It can be part of other trials (IGP and SAR) or a trial of its own. Dogs of any age and breed can do tracking. You can learn a lot about it on my Instagram, or by booking a session!'),
+  g:['track1','trackwide','track2','sarfar','track_rikos1','track_rikos3']}
+};
+$('sportlist').innerHTML=Object.entries(sports).map(([k,s],i)=>`<a class="sport sc d${i}" href="#${k}"><img src="img/${s.tile||s.img}.jpg" style="object-position:${s.tfp||'50% 50%'}" alt="" loading="lazy"><span class="lbl"><b>${s.n}</b></span></a>`).join('');
+
+// split headings into words for the rising-text effect
+function split(root){root.querySelectorAll('.words:not([data-s])').forEach(h=>{h.dataset.s=1;let n=0;
+ h.querySelectorAll('.uk,.en').forEach(sp=>{sp.innerHTML=sp.textContent.split(/\s+/).filter(Boolean).map(w=>`<span class="w"><i style="transition-delay:${(n++%8)*0.07}s">${w}</i></span>`).join(' ')})})}
+
+let anim=[];
+const watch=root=>{split(root);anim=[...document.querySelectorAll('.rv,.fl,.fr,.sc,.wipe,.words,.rise')];reveal()};
+function reveal(){const h=innerHeight;for(const el of anim){const r=el.getBoundingClientRect();if(!r.height)continue;
+ if(el.classList.contains('rise')){const R=el.closest('.aboutph').getBoundingClientRect(),v=R.top<h*.75&&R.bottom>h*.3;if(v){const vt=Math.max(R.top,nav.getBoundingClientRect().bottom),vb=Math.min(R.bottom,h);el.style.top=Math.max(40,Math.min(R.height-40,(vt+vb)/2-R.top))+'px'}el.classList.toggle('in',v);el.classList.toggle('above',!v&&R.bottom<=h*.25);continue}
+ const lim=(r.top+scrollY)<h*.5?0:h*.3,vis=r.top<h*.88&&r.bottom>lim;el.classList.toggle('in',vis);el.classList.toggle('above',!vis&&r.bottom<=lim)}}
+// parallax for images marked .par
+const pars=()=>document.querySelectorAll('.par');
+let tick=false;
+function para(){tick=false;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const h=innerHeight;pars().forEach(img=>{const r=img.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>h)return;
+  const p=(r.top+r.height/2-h/2)/h;img.style.transform=`translate3d(0,${(p*-30).toFixed(1)}px,0) scale(1.03)`})}
+
+const ph=T('Тут буде більше інформації: ваша історія, досягнення, підхід до роботи.','More to come here: your story, achievements and approach.');
+const aboutBlocks=[
+ {t:'IGP',img:'about_igp',port:1,d:T('<b>Учасниця та призерка чемпіонатів України з IGP:</b><br>2 місце на Чемпіонаті України 2023 з IGP-1 (а також 2 місце захисному розділі та 3 місце зі слухняності).','<b>Competitor and medallist at the Ukrainian IGP championships:</b><br>2nd place at the 2023 Ukrainian IGP-1 Championship (also 2nd in protection and 3rd in obedience).')},
+ {t:T('Пошуково-рятувальна робота','Search and rescue'),img:'about_sar',d:T('<b>Учасниця національних змагань та чемпіонатів світу пошуково-рятувальних собак 2024–2026 років:</b><br>🔸 FMBB SAR 2025 з моїм псом Нацу зайняли 5 місце на пошуку в лісі у найвищій категорії складності В.<br>🔸 На чемпіонаті світу 2026 виступали в категорії Універсал (пошук в лісі, на завалі та по сліду). Отримали найвищий бал за слід серед всіх учасників чемпіонату.','<b>Competitor at national events and world championships for search and rescue dogs, 2024–2026:</b><br>🔸 At FMBB SAR 2025, my dog Natsu and I took 5th place in forest search in the highest difficulty category, B.<br>🔸 At the 2026 World Championship we competed in the Universal category (forest, rubble and tracking) and received the highest tracking score of all participants.')},
+ {t:T('Навчання','Learning'),img:'helper1',d:T('Постійно продовжую підвищувати свою кваліфікацію та навчаюся у топ спеціалістів світу, таких як Яні Бом, Марко Коскенсало, Айван Балабанов, Тобіас Густаввсон та багато інших.','I keep improving my qualifications and learn from top specialists worldwide, such as Jani Bom, Marko Koskensalo, Ivan Balabanov, Tobias Gustavsson and many others.')},
+ {t:T('Емоційна комунікація','Emotional communication'),img:'about_emo',port:1,d:T('Минулого року отримала статус сертифікованого інструктора програми емоційної комунікації з собаками Мії Скогстер та продовжую відточування своїх навичок під її наставництвом.','Last year I became a certified instructor of Mia Skogster\'s emotional communication with dogs programme, and I keep refining my skills under her mentorship.')}
+];
+const pagesHTML={
+ 'about-me':`<section class="band phead"><div class="wrap"><a class="back" href="#about">← ${T('На головну','Back to home')}</a><h1 class="words">${T('Давайте знайомитися 😊','Let\'s get acquainted 😊')}</h1>
+  <p class="rv d2" style="font-size:20px">${T('Я — Іра, професійна дог-тренерка та спортсменка.','I\'m Ira, a professional dog trainer and competitor.')}</p></div></section>
+  ${aboutBlocks.map((c,i)=>`<section class="pname stay"><h2 class="words">${c.t}</h2></section>
+  <section class="pbg${i%2?'':' right'}${c.port?' port':''}">${c.port?`<img class="bgblur" src="img/${c.img}.jpg" alt="" loading="lazy">`:''}<img class="bgimg par" style="object-position:${fp[c.img]||'50% 50%'}" src="img/${c.img}.jpg" alt="" loading="lazy"><div class="panel ${i%2?'fl':'fr'}"><p style="font-size:18px">${c.d}</p></div></section>`).join('')}
+  <section class="band" id="mydogs" style="padding-bottom:0"><div class="wrap"><h2 class="words">${T('Мої собаки','My dogs')}</h2></div></section>
+  <section class="pname stay"><h2 class="words">${T('Нацу (Flay)','Natsu (Flay)')}</h2><p class="pars">Jockey Marinchuk k-9 x Terrie For Marinchuk k-9</p></section>
+  <section class="pbg right port"><img class="bgblur" src="img/natsu_sun2.jpg" alt="" loading="lazy"><img class="bgimg par" style="object-position:50% 40%" src="img/natsu_sun2.jpg" alt="Natsu" loading="lazy"><div class="panel fr">
+   <p style="font-size:18px;line-height:1.9">🔸 IGP-3<br>🔸 SAR FL-B ${T('(пошук в лісі)','(forest search)')}<br>🔸 SAR F-B ${T('(пошук по сліду)','(tracking)')}<br>🔸 SAR T-B ${T('(пошук на завалі)','(rubble search)')}<br>🔸 IBGH-3<br>🔸 ${T('Ноузворк','Nosework')}</p></div></section>
+  <section class="pname stay"><h2 class="words">${T('Райджу (Vivid Thunderstorm Raiju)','Raiju (Vivid Thunderstorm Raiju)')}</h2><p class="pars">Hype iz Gratsiano x Passion Di Villa Andrei</p></section>
+  <section class="pbg port"><img class="bgblur" src="img/raiju_flowers.jpg" alt="" loading="lazy"><img class="bgimg par" style="object-position:50% 40%" src="img/raiju_flowers.jpg" alt="Raiju" loading="lazy"><div class="panel fl">
+   <p style="font-size:18px">${T('Молода собака, що готується за основним напрямком — IGP, але вже встигла успішно спробувати свої сили в SAR F-V (пошук по сліду).','A young dog training for IGP as the main discipline, who has already successfully tried SAR F-V (tracking).')}</p>
+   <div class="btns"><a class="btn" href="https://t.me/thewayofraiju">The way of Raiju</a></div></div></section>
+  <section class="band" style="text-align:center"><div class="wrap"><p class="rv" style="font-size:20px;margin-inline:auto">${T('Більше 5 років працюю для того, щоб допомогти власникам порозумітися з їхніми чотирилапими друзями, розкрити їх потенціал та відкрити їм дорогу у світ спорту.','For more than 5 years I have been helping owners understand their four-legged friends, unlock their potential and open the way into the world of dog sport.')}</p>
+  <div class="btns sc d2" style="justify-content:center"><a class="btn main" href="#contact">${T('Записатися','Book a session')}</a></div></div></section>`
+
+};
+let ctimer;
+function carousel(){const car=$('car'),n=car.children.length,cnt=$('ccount');
+ const w=()=>car.children[0].getBoundingClientRect().width+6,vis=()=>Math.round(car.clientWidth/w()),last=()=>n-vis();
+ const idx=()=>Math.round(car.scrollLeft/w());
+ const go=i=>car.scrollTo({left:(i>last()?0:i<0?last():i)*w(),behavior:'smooth'});
+ $('cprev').onclick=()=>{go(idx()-1);stop()};$('cnext').onclick=()=>{go(idx()+1);stop()};
+ car.addEventListener('scroll',()=>{cnt.textContent=(idx()+1)+'/'+n},{passive:true});
+ car.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){go(idx()-1);stop()}if(e.key==='ArrowRight'){go(idx()+1);stop()}});
+ const stop=()=>clearInterval(ctimer);clearInterval(ctimer);
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)ctimer=setInterval(()=>{if(!document.body.contains(car))return stop();go(idx()+1)},4500);
+}
+const home=$('home'),sp=$('sport'),pr=$('prices');
+function show(v){[home,sp,pr].forEach(x=>x.hidden=x!==v)}
+const bb=document.createElement('div');bb.id='backbar';document.body.appendChild(bb);
+function backbar(){const v=[sp,pr].find(x=>!x.hidden),b=v&&v.querySelector('.back');bb.classList.toggle('on',!!b);if(b){bb.innerHTML=`<a href="${b.getAttribute('href')}">${b.innerHTML}</a>`;bb.style.top=$('nav').getBoundingClientRect().bottom+'px'}}
+function route(){
+ let k=location.hash.slice(1);if(k==='my-dogs')k='about-me';const s=sports[k];
+ if(s){
+  sp.innerHTML=`<section class="band shero"><div><a class="back" href="#sports">← ${T('Усі види спорту','All sports')}</a><h1 class="words">${s.n}</h1><p class="rv d2">${s.d}</p><div class="btns rv d3"><a class="btn main" href="#contact">${T('Записатися','Book a session')}</a></div></div><div class="wipe"><img src="img/${s.img}.jpg" alt=""></div></section>
+  <section class="band"><div class="wrap"><div class="gal">${s.g.map((i,n)=>`<img class="rv d${n%3}" src="img/${i}.jpg" alt="" loading="lazy">`).join('')}</div></div></section>`;
+  show(sp);scrollTo(0,0);watch(sp);
+ }else if(k==='prices'||pagesHTML[k]){
+  pr.innerHTML=k==='prices'?pricesHTML:pagesHTML[k];show(pr);scrollTo(0,0);watch(pr);
+ }else{
+  const was=home.hidden;show(home);
+  if(was){watch(home);if(k)document.getElementById(k)?.scrollIntoView();else scrollTo(0,0)}
+ }
+ onScroll();backbar();
+}
+
+// reviews: Google Sheet via Apps Script (set REVIEWS_URL after deployment)
+const REVIEWS_URL='';
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+if(REVIEWS_URL)fetch(REVIEWS_URL).then(r=>r.json()).then(list=>{if(!Array.isArray(list)||!list.length)return;
+ $('revs').innerHTML=list.map((r,i)=>`<blockquote class="rq rv d${i%3}">${esc(r.text)}<small>${esc(r.name)}${r.dog?' · '+esc(r.dog):''}</small></blockquote>`).join('');watch(home)}).catch(()=>{});
+$('rform').addEventListener('submit',e=>{e.preventDefault();const f=e.target,m=$('rmsg'),uk=document.body.dataset.l!=='en';
+ if(!f.name.value.trim()||!f.text.value.trim()){m.textContent=uk?"Будь ласка, вкажіть ім'я і текст відгуку.":'Please enter your name and review.';return}
+ if(!REVIEWS_URL){m.textContent=uk?'Форма ще не підключена.':'The form is not connected yet.';return}
+ const b=f.querySelector('button');b.disabled=true;
+ fetch(REVIEWS_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(f))}).then(()=>{f.reset();m.textContent=uk?"Дякую! Відгук з'явиться на сайті після перевірки.":'Thank you! Your review will appear after it is checked.'}).catch(()=>{m.textContent=uk?'Не вдалося надіслати. Спробуйте ще раз.':'Could not send. Please try again.'}).finally(()=>b.disabled=false)});
+const nav=$('nav'),menu=$('menu');
+const tt=document.createElement('button');tt.id='totop';tt.setAttribute('aria-label','Нагору / Back to top');tt.textContent='↑';tt.onclick=()=>scrollTo({top:0,behavior:'smooth'});document.body.appendChild(tt);
+function onScroll(){tt.classList.toggle('on',scrollY>innerHeight*.8);nav.classList.toggle('solid',scrollY>40||home.hidden);if(bb.classList.contains('on'))bb.style.top=nav.getBoundingClientRect().bottom+'px';if(!tick){tick=true;requestAnimationFrame(()=>{para();reveal()})}}
+addEventListener('resize',onScroll);
+addEventListener('scroll',onScroll,{passive:true});
+addEventListener('hashchange',route);
+document.addEventListener('load',e=>{if(e.target.tagName==='IMG')onScroll()},true);
+watch(home);route();
+menu.onclick=()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o)};
+$('links').addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded',false)});
+
+function setL(l){document.body.dataset.l=l;document.documentElement.lang=l;
+ $('l-uk').setAttribute('aria-pressed',l==='uk');$('l-en').setAttribute('aria-pressed',l==='en');
+ try{localStorage.setItem('k9lang',l)}catch(e){}}
+$('l-uk').onclick=()=>setL('uk');$('l-en').onclick=()=>setL('en');
+try{const s=localStorage.getItem('k9lang');if(s)setL(s)}catch(e){}
+}
+
+</script>
+</body>
+</html>
