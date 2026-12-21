@@ -495,6 +495,8 @@ function route(){
 
 // reviews: Google Sheet via Apps Script (set REVIEWS_URL after deployment)
 const REVIEWS_URL='';
+// the reviews section and its menu link stay hidden until REVIEWS_URL is set
+if(!REVIEWS_URL)document.querySelectorAll('#reviews,a[href="#reviews"]').forEach(x=>x.style.display='none');
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 if(REVIEWS_URL)fetch(REVIEWS_URL).then(r=>r.json()).then(list=>{if(!Array.isArray(list)||!list.length)return;
  $('revs').innerHTML=list.map((r,i)=>`<blockquote class="rq rv d${i%3}">${esc(r.text)}<small>${esc(r.name)}${r.dog?' · '+esc(r.dog):''}</small></blockquote>`).join('');watch(home)}).catch(()=>{});
