@@ -243,6 +243,12 @@ main .back{visibility:hidden}
 .rform .btn{justify-self:start;cursor:pointer;font:inherit;font-weight:700}
 .rmsg{margin:0;min-height:1.5em}
 .rq small{display:block;margin-top:12px;color:var(--soft);font-size:14px}
+.js .svcgrid .cap{transition:opacity .45s ease,transform .55s cubic-bezier(.16,1,.3,1)}
+.js .svcgrid .cap:not(.in):not(.above){transform:translate3d(0,40px,0)}
+.js .svcgrid .cap.d1{transition-delay:.05s}.js .svcgrid .cap.d2{transition-delay:.1s}.js .svcgrid .cap.d3{transition-delay:.15s}.js .svcgrid .cap.d4{transition-delay:.2s}
+.courses{background:var(--blk);color:#fff;text-align:center}
+.courses p{margin-inline:auto;color:#ccc;font-size:18px}
+.courses .btn{color:#fff}
 .divider{height:8px;background:#fff}
 .aboutph::after{content:"";position:absolute;inset:0;background:#000;opacity:0;transition:opacity 1.2s ease;pointer-events:none;z-index:1}
 .aboutph:has(.rise.in)::after{opacity:.4}
@@ -321,6 +327,13 @@ if(performance.getEntriesByType('navigation')[0]?.type==='reload'){
 <section class="band svc" id="sports"><div class="wrap">
   <h2 class="words"><span class="uk">Підготовка до змагань</span><span class="en">Competition preparation</span></h2>
   <div class="sports" id="sportlist"></div>
+</div></section>
+
+<section class="band courses" id="courses"><div class="wrap">
+  <span class="tag rv"><span class="uk">Скоро</span><span class="en">Coming soon</span></span>
+  <h2 class="words"><span class="uk">Нові курси</span><span class="en">New courses</span></h2>
+  <p class="rv d1"><span class="uk">Незабаром тут з'являться анонси моїх нових онлайн-курсів.</span><span class="en">Announcements of my new online courses will appear here soon.</span></p>
+  <div class="btns sc d2" style="justify-content:center"><a class="btn" href="https://www.instagram.com/your_k9_path/"><span class="uk">Стежити в Instagram</span><span class="en">Follow on Instagram</span></a></div>
 </div></section>
 
 <section class="aboutph" id="about">
