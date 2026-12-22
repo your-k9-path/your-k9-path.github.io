@@ -586,7 +586,7 @@ try{const s=localStorage.getItem('k9lang');if(s)setL(s)}catch(e){}
 }
 
 </script>
-<script>window.goatcounter={path:()=>location.pathname+location.hash};addEventListener('hashchange',()=>{const g=window.goatcounter;if(g&&g.count&&location.hash&&!/^#(services|sports|about|reviews|contact|courses|mydogs|top)$/.test(location.hash))g.count({path:location.pathname+location.hash})})</script>
+<script>window.goatcounter={path:()=>location.pathname+(/^#(services|sports|about|reviews|contact|courses|mydogs|top)?$/.test(location.hash)?'':location.hash)};addEventListener('hashchange',()=>{const g=window.goatcounter;if(g&&g.count&&location.hash&&!/^#(services|sports|about|reviews|contact|courses|mydogs|top)$/.test(location.hash))g.count({path:location.pathname+location.hash})})</script>
 <script data-goatcounter="https://yourk9path.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
