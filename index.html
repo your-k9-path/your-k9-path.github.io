@@ -517,12 +517,12 @@ function route(){
 }
 
 // reviews: Google Sheet via Apps Script (set REVIEWS_URL after deployment)
-const REVIEWS_URL='';
+const REVIEWS_URL='https://script.google.com/macros/s/AKfycbwey6O8K1S02V5wewW6VFR-hRqrcivQUTdWxW6B7HAj_BTnEuLIdpXHnkFKY8Zh86aD/exec';
 // the reviews section and its menu link stay hidden until REVIEWS_URL is set
 if(!REVIEWS_URL)document.querySelectorAll('#reviews,a[href="#reviews"]').forEach(x=>x.style.display='none');
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-if(REVIEWS_URL)fetch(REVIEWS_URL).then(r=>r.json()).then(list=>{if(!Array.isArray(list)||!list.length)return;
- $('revs').innerHTML=list.map((r,i)=>`<blockquote class="rq rv d${i%3}">${esc(r.text)}<small>${esc(r.name)}${r.dog?' · '+esc(r.dog):''}</small></blockquote>`).join('');watch(home)}).catch(()=>{});
+if(REVIEWS_URL){$('revs').style.display='none';fetch(REVIEWS_URL).then(r=>r.json()).then(list=>{if(!Array.isArray(list)||!list.length)return;$('revs').style.display='';
+ $('revs').innerHTML=list.map((r,i)=>`<blockquote class="rq rv d${i%3}">${esc(r.text)}<small>${esc(r.name)}${r.dog?' · '+esc(r.dog):''}</small></blockquote>`).join('');watch(home)}).catch(()=>{});}
 $('rform').addEventListener('submit',e=>{e.preventDefault();const f=e.target,m=$('rmsg'),uk=document.body.dataset.l!=='en';
  if(!f.name.value.trim()||!f.text.value.trim()){m.textContent=uk?"Будь ласка, вкажіть ім'я і текст відгуку.":'Please enter your name and review.';return}
  if(!REVIEWS_URL){m.textContent=uk?'Форма ще не підключена.':'The form is not connected yet.';return}
