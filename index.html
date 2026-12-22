@@ -261,15 +261,15 @@ main .back{visibility:hidden}
 .rform .btn{justify-self:start;cursor:pointer;font:inherit;font-weight:700}
 .rmsg{margin:0;min-height:1.5em}
 .rnote{margin:-4px 0 0;font-size:13px;color:var(--soft)}
-.rq small{display:block;margin-top:12px;color:var(--soft);font-size:14px}
+.rq small{display:block;margin:0 0 10px;color:var(--soft);font-size:14px}
 .rq .rtx{white-space:pre-line;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:7;line-clamp:7;overflow:hidden}
 .rbox{position:relative}.rbox:not(.cut) .rfade,.rbox:not(.cut) .rmore{display:none}
-.rfade{position:absolute;left:-4px;right:-4px;bottom:0;height:4.2em;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);-webkit-mask-image:linear-gradient(transparent,#000 55%);mask-image:linear-gradient(transparent,#000 55%);pointer-events:none}
+.rfade{position:absolute;left:0;right:0;bottom:0;height:5.5em;background:linear-gradient(light-dark(#fff0,#0e0e0e00),light-dark(#fffd,#0e0e0edd) 55%,light-dark(#fff,#0e0e0e) 82%);pointer-events:none}
 .rmore{position:absolute;left:0;right:0;bottom:2px;background:none;border:0;padding:4px 0;color:var(--or);font:inherit;font-size:15px;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-shadow:0 0 8px var(--bg,#0e0e0e),0 0 14px var(--bg,#0e0e0e)}
 #revdlg{max-width:min(92vw,640px);max-height:85vh;overflow:auto;background:#fff;color:#161616;border:0;border-left:3px solid var(--or);padding:40px 30px 30px;font-size:16px;line-height:1.6}
 #revdlg::backdrop{background:#000b;backdrop-filter:blur(4px)}
 #revdlg .rdtx{white-space:pre-line}
-#revdlg small{display:block;margin-top:14px;color:#666;font-size:14px}
+#revdlg small{display:block;margin:0 0 12px;color:#666;font-size:14px}
 .rclose{position:absolute;top:8px;right:10px;background:none;border:0;color:#161616;font-size:28px;line-height:1;cursor:pointer;padding:4px 8px}
 .js .svcgrid .cap{transition:opacity .45s ease,transform .55s cubic-bezier(.16,1,.3,1)}
 .js .svcgrid .cap:not(.in):not(.above){transform:translate3d(0,40px,0)}
@@ -413,7 +413,7 @@ if(performance.getEntriesByType('navigation')[0]?.type==='reload'){
 <footer><div class="wrap">© 2026 Your K9 Path</div></footer>
 
 
-<dialog id="revdlg"><button type="button" class="rclose" aria-label="Close">×</button><div class="rdtx"></div><small></small></dialog>
+<dialog id="revdlg"><button type="button" class="rclose" aria-label="Close">×</button><small></small><div class="rdtx"></div></dialog>
 <script>
 {
 const T=(uk,en)=>`<span class="uk">${uk}</span><span class="en">${en}</span>`;
@@ -558,7 +558,7 @@ const REVIEWS_URL='https://script.google.com/macros/s/AKfycbwey6O8K1S02V5wewW6VF
 if(!REVIEWS_URL)document.querySelectorAll('#reviews,a[href="#reviews"]').forEach(x=>x.style.display='none');
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 if(REVIEWS_URL){$('revs').style.display='none';fetch(REVIEWS_URL).then(r=>r.json()).then(list=>{if(!Array.isArray(list)||!list.length)return;$('revs').style.display='';
- $('revs').innerHTML=list.map((r,i)=>`<blockquote class="rq rv d${i%3}"><div class="rbox"><div class="rtx">${esc(r.text)}</div><span class="rfade"></span><button type="button" class="rmore" data-i="${i}"><span class="uk">Більше</span><span class="en">More</span></button></div><small>${esc(r.name)}${r.dog?' · '+esc(r.dog):''}</small></blockquote>`).join('');
+ $('revs').innerHTML=list.map((r,i)=>`<blockquote class="rq rv d${i%3}"><small>${esc(r.name)}${r.dog?' · '+esc(r.dog):''}</small><div class="rbox"><div class="rtx">${esc(r.text)}</div><span class="rfade"></span><button type="button" class="rmore" data-i="${i}"><span class="uk">Більше</span><span class="en">More</span></button></div></blockquote>`).join('');
  const fit=()=>document.querySelectorAll('#revs .rtx').forEach(t=>{t.parentElement.classList.toggle('cut',t.scrollHeight>t.clientHeight+2)});fit();new ResizeObserver(fit).observe($('revs')); // also re-checks when the home page becomes visible
  $('revs').addEventListener('click',e=>{const b=e.target.closest('.rmore');if(!b)return;const r=list[+b.dataset.i],d=$('revdlg');
   d.querySelector('.rdtx').textContent=r.text;d.querySelector('small').textContent=r.name+(r.dog?' · '+r.dog:'');d.showModal()});
