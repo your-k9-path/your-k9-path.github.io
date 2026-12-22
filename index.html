@@ -283,6 +283,10 @@ main .back{visibility:hidden}
 @media(max-height:700px) and (max-width:600px){.hero .vid::before{background:linear-gradient(180deg,#0e0e0e66 0,#0e0e0e00 12%,#0e0e0ecc 32%,#0e0e0ef5 100%)}}
 .hero .hname .nm{display:block;font:500 clamp(28px,3vw,40px)/1.1 Oswald,sans-serif;color:#fff;letter-spacing:.02em}
 .hero .hname .role{display:block;margin-top:6px;font-size:14px;letter-spacing:.18em;text-transform:uppercase}
+/* photographers: Mihkel Rikas photo keeps handler, dog and signature in view */
+.pbg.rk .bgblur{display:none}
+@media(min-width:861px){.pbg.rk{align-items:flex-end}.pbg.rk .bgimg{top:0;height:100%;object-position:50% 100%!important}.pbg.rk .panel{width:min(30%,380px)}}
+@media(max-width:860px){.pbg.rk{align-items:flex-end;min-height:0;padding-top:calc(66.6vw + 12px)}.pbg.rk .bgblur{display:block;position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(28px) brightness(.55);max-width:none}.pbg.rk .bgimg{top:0;height:66.6vw;object-fit:cover;transform:none!important}}
 @media(max-width:600px){.pbg img[src*="prw_obed4"]{object-position:43% 50%!important}.pbg img[src*="track_rikos1"]{object-position:78% 50%!important}.pbg.tallm{min-height:max(92svh,860px)}}
 .divider{height:8px;background:#fff}
 .aboutph::after{content:"";position:absolute;inset:0;background:#000;opacity:0;transition:opacity 1.2s ease;pointer-events:none;z-index:1}
@@ -510,13 +514,13 @@ const photoBlocks=[
  {t:T('Схід сонця','Sunrise'),img:'play',port:1,h:'o_v_ivanova'},
  {t:T('Слідова робота','Tracking'),img:'trackfield',port:1,h:'ann.vinnyk_photo'},
  {t:'FMBB 2025',img:'sarcomp2',h:'megantimmermans_photography'},
- {t:T('Чемпіонат світу 2026','World Championship 2026'),img:'track_rikos1',h:'mihkelrikas'}
+ {t:T('Чемпіонат світу 2026','World Championship 2026'),img:'track_rikos1',h:'mihkelrikas',cls:' rk'}
 ];
 const pagesHTML={
  'photographers':`<section class="band phead"><div class="wrap"><a class="back" href="#top">← ${T('На головну','Back to home')}</a><h1 class="words">${T('Фотографи','Photographers')}</h1>
   <p class="rv d2" style="font-size:20px">${T('Дякую фотографам, чиї роботи прикрашають цей сайт.','Thank you to the photographers whose work appears on this site.')}</p></div></section>
   ${photoBlocks.map((c,i)=>`<section class="pname stay"><h2 class="words">${c.t}</h2></section>
-  <section class="pbg${i%2?'':' right'}${c.port?' port':''}">${c.port?`<img class="bgblur" src="img/${c.img}.jpg" alt="" loading="lazy">`:''}<img class="bgimg par" style="object-position:${fp[c.img]||'50% 50%'}" src="img/${c.img}.jpg" alt="" loading="lazy"><div class="panel ${i%2?'fl':'fr'}"><p style="font-size:18px">${T('Фото','Photo')}: <a href="https://www.instagram.com/${c.h}/" target="_blank" rel="noopener">@${c.h}</a></p><div class="btns"><a class="btn" href="https://www.instagram.com/${c.h}/" target="_blank" rel="noopener">Instagram</a></div></div></section>`).join('')}`,
+  <section class="pbg${i%2?'':' right'}${c.port?' port':''}${c.cls||''}">${c.port||c.cls?`<img class="bgblur" src="img/${c.img}.jpg" alt="" loading="lazy">`:''}<img class="bgimg par" style="object-position:${fp[c.img]||'50% 50%'}" src="img/${c.img}.jpg" alt="" loading="lazy"><div class="panel ${i%2?'fl':'fr'}"><p style="font-size:18px">${T('Фото','Photo')}: <a href="https://www.instagram.com/${c.h}/" target="_blank" rel="noopener">@${c.h}</a></p><div class="btns"><a class="btn" href="https://www.instagram.com/${c.h}/" target="_blank" rel="noopener">Instagram</a></div></div></section>`).join('')}`,
  'about-me':`<section class="band phead"><div class="wrap"><a class="back" href="#about">← ${T('На головну','Back to home')}</a><h1 class="words">${T('Давайте знайомитися 😊','Let\'s get acquainted 😊')}</h1>
   <p class="rv d2" style="font-size:20px">${T('Я — Іра, професійна дог-тренерка та спортсменка.','I\'m Ira, a professional dog trainer and competitor.')}</p></div></section>
   ${aboutBlocks.map((c,i)=>`<section class="pname stay"><h2 class="words">${c.t}</h2></section>
