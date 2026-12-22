@@ -390,7 +390,7 @@ if(performance.getEntriesByType('navigation')[0]?.type==='reload'){
 {
 const T=(uk,en)=>`<span class="uk">${uk}</span><span class="en">${en}</span>`;
 const $=id=>document.getElementById(id);
-const fp={prw_obed2:'50% 62%',prw_nose:'52% 50%',prw_sport2:'50% 50%',prw_sar:'50% 40%',autumn1:'62% 45%',sit:'52% 55%',heel1:'62% 50%',sarcomp2:'45% 55%',bite2:'50% 45%',helper1:'72% 50%',heel2:'58% 50%'};
+const fp={prw_obed2:'50% 62%',prw_obed3:'50% 35%',prw_nose:'52% 50%',prw_sport2:'50% 50%',prw_sar:'50% 40%',autumn1:'62% 45%',sit:'52% 55%',heel1:'62% 50%',sarcomp2:'45% 55%',bite2:'50% 45%',helper1:'72% 50%',heel2:'58% 50%'};
 
 
 const svc=[
@@ -419,15 +419,15 @@ const extras=[
 ];
 const where=[[T('Деміївська','Demiivska'),T('біля станції метро','near the metro station')],[T('Парк ВДНГ','VDNH park'),T('Київ','Kyiv')],[T('Гнідин','Hnidyn'),T('Київська область','Kyiv region')],[T('Виїзд до вас','At your place'),T('Київ та область, за домовленістю','Kyiv and region, by arrangement')],[T('Онлайн','Online'),T('з будь-якої точки світу','from anywhere')]];
 const slides=['yellow','igp1','tug','look','sarforest','walk','igp2','stand','sarcomp'];
-const svcImg=['prw_obed2','prw_nose','prw_sport2','prw_sar'];
-const svcSide=[' topm',' right narrow',' right narrow xnarrow',' narrow'];
+const svcImg=['prw_obed3','prw_nose','prw_sport2','prw_sar'];
+const svcSide=[' right port',' right narrow',' right narrow xnarrow',' narrow'];
 const steps=[[T('Напишіть мені','Message me'),T('у Telegram, WhatsApp або Instagram. Розкажіть про собаку і що хочете змінити.','on Telegram, WhatsApp or Instagram. Tell me about your dog and your goals.')],
  [T('Заняття','The session'),T('офлайн на одній з локацій, з виїздом до вас або онлайн.','in person at one of the locations, at your place, or online.')],
  [T('Тиждень підтримки','A week of support'),T('після заняття я на зв\'язку в месенджері, щоб відповісти на питання.','after the session I stay in touch by messenger to answer questions.')],
  [T('Абонемент','A pass'),T('для стабільного результату: 4 або 8 занять за вигіднішою ціною.','for steady progress: 4 or 8 sessions at a better price.')]];
 const pricesHTML=`<section class="phead"><div class="wrap" style="padding:0 max(5vw,16px) 64px"><a class="back" href="#services">← ${T('На головну','Back to home')}</a><h1 class="words">${T('Заняття і ціни','Training and prices')}</h1><p class="rv d2">${T('Кожне заняття можна провести офлайн або онлайн. Після заняття тиждень підтримки в месенджері.','Every session can be in person or online, with a week of messenger support afterwards.')}</p></div></section>
  ${cards.map((c,i)=>`<section class="pname"><h2 class="words">${c.t}</h2></section>
- <section class="pbg${svcSide[i]}"><img class="bgimg par" style="object-position:${fp[svcImg[i]]||'50% 50%'}" src="img/${svcImg[i]}.jpg" alt="" loading="lazy"><div class="panel ${svcSide[i].includes('right')?'fr':'fl'}">${c.w?`<p style="color:var(--soft);margin-bottom:6px">${c.w}</p>`:''}<ul class="price">${c.p.map(r=>`<li><span>${r[0]}<small>${r[1]}</small></span><b>${r[2]} грн</b></li>`).join('')}</ul><div class="btns"><a class="btn main" href="#contact">${T('Записатися','Book a session')}</a></div></div></section>`).join('')}
+ <section class="pbg${svcSide[i]}">${svcSide[i].includes('port')?`<img class="bgblur" src="img/${svcImg[i]}.jpg" alt="" loading="lazy">`:''}<img class="bgimg par" style="object-position:${fp[svcImg[i]]||'50% 50%'}" src="img/${svcImg[i]}.jpg" alt="" loading="lazy"><div class="panel ${svcSide[i].includes('right')?'fr':'fl'}">${c.w?`<p style="color:var(--soft);margin-bottom:6px">${c.w}</p>`:''}<ul class="price">${c.p.map(r=>`<li><span>${r[0]}<small>${r[1]}</small></span><b>${r[2]} грн</b></li>`).join('')}</ul><div class="btns"><a class="btn main" href="#contact">${T('Записатися','Book a session')}</a></div></div></section>`).join('')}
  <section class="band svc"><div class="wrap"><span class="tag fl">${T('Як це працює','How it works')}</span><h2 class="words">${T('Від першого повідомлення до результату','From first message to results')}</h2>
  <div class="steps">${steps.map((s,i)=>`<div class="rv d${i}"><em>${i+1}</em><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div></div></section>
 
