@@ -283,10 +283,11 @@ main .back{visibility:hidden}
 @media(max-height:700px) and (max-width:600px){.hero .vid::before{background:linear-gradient(180deg,#0e0e0e66 0,#0e0e0e00 12%,#0e0e0ecc 32%,#0e0e0ef5 100%)}}
 .hero .hname .nm{display:block;font:500 clamp(28px,3vw,40px)/1.1 Oswald,sans-serif;color:#fff;letter-spacing:.02em}
 .hero .hname .role{display:block;margin-top:6px;font-size:14px;letter-spacing:.18em;text-transform:uppercase}
+.igl a{display:inline-flex;align-items:center;gap:7px;color:#fff;word-break:break-all}.igl .igi{flex:none;color:#fff}
 /* photographers: Mihkel Rikas photo keeps handler, dog and signature in view */
-.pbg.rk .bgblur{display:none}
+.pbg.rk .bgblur,.pbg.rkp .bgblur{display:none}
 @media(min-width:861px){.pbg.rk{align-items:flex-end}.pbg.rk .bgimg{top:0;height:100%;object-position:50% 100%!important}.pbg.rk .panel{width:min(30%,380px)}}
-@media(max-width:860px){.pbg.rk{align-items:flex-end;min-height:0;padding-top:calc(66.6vw + 12px)}.pbg.rk .bgblur{display:block;position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(28px) brightness(.55);max-width:none}.pbg.rk .bgimg{top:0;height:66.6vw;object-fit:cover;transform:none!important}}
+@media(max-width:860px){.pbg.rk,.pbg.rkp{align-items:flex-end;min-height:0;padding-top:calc(66.6vw + 12px)}.pbg.rk .bgblur,.pbg.rkp .bgblur{display:block;position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(28px) brightness(.55);max-width:none}.pbg.rk .bgimg,.pbg.rkp .bgimg{top:0;height:66.6vw;object-fit:cover;object-position:50% 50%!important;transform:none!important}}
 @media(max-width:600px){.pbg img[src*="prw_obed4"]{object-position:43% 50%!important}.pbg img[src*="track_rikos1"]{object-position:78% 50%!important}.pbg.tallm{min-height:max(92svh,860px)}}
 .divider{height:8px;background:#fff}
 .aboutph::after{content:"";position:absolute;inset:0;background:#000;opacity:0;transition:opacity 1.2s ease;pointer-events:none;z-index:1}
@@ -423,7 +424,7 @@ if(performance.getEntriesByType('navigation')[0]?.type==='reload'){
 {
 const T=(uk,en)=>`<span class="uk">${uk}</span><span class="en">${en}</span>`;
 const $=id=>document.getElementById(id);
-const fp={prw_obed2:'50% 62%',prw_obed3:'50% 35%',prw_obed4:'40% 50%',prw_nose:'52% 50%',prw_sport2:'50% 50%',prw_sar:'50% 40%',autumn1:'62% 45%',sit:'52% 55%',heel1:'62% 50%',sarcomp2:'45% 55%',bite2:'50% 45%',helper1:'72% 50%',heel2:'58% 50%'};
+const fp={aboutball:'50% 62%',prw_obed2:'50% 62%',prw_obed3:'50% 35%',prw_obed4:'40% 50%',prw_nose:'52% 50%',prw_sport2:'50% 50%',prw_sar:'50% 40%',autumn1:'62% 45%',sit:'52% 55%',heel1:'62% 50%',sarcomp2:'45% 55%',bite2:'50% 45%',helper1:'72% 50%',heel2:'58% 50%'};
 
 
 const svc=[
@@ -511,16 +512,19 @@ const aboutBlocks=[
  {t:T('Емоційна комунікація','Emotional communication'),img:'about_emo',port:1,d:T('Минулого року отримала статус сертифікованого інструктора програми емоційної комунікації з собаками Мії Скогстер та продовжую відточування своїх навичок під її наставництвом.','Last year I became a certified instructor of Mia Skogster\'s emotional communication with dogs programme, and I keep refining my skills under her mentorship.')}
 ];
 const photoBlocks=[
- {t:T('Схід сонця','Sunrise'),img:'play',port:1,h:'o_v_ivanova'},
- {t:T('Слідова робота','Tracking'),img:'trackfield',port:1,h:'ann.vinnyk_photo'},
+ {t:T('Схід сонця','Sunrise'),img:'aboutball',flip:1,h:'o_v_ivanova',lab:T('Фото та відео','Photo and video')},
+ {t:T('Слідова робота','Tracking'),img:'trackwide',h:'ann.vinnyk_photo',cls:' rkp'},
  {t:'FMBB 2025',img:'sarcomp2',h:'megantimmermans_photography'},
- {t:T('Чемпіонат світу 2026','World Championship 2026'),img:'track_rikos1',h:'mihkelrikas',cls:' rk'}
+ {t:T('Чемпіонат світу 2026','World Championship 2026'),img:'track_rikos1',h:'mihkelrikas',cls:' rk'},
+ {t:T('Захисна робота','Protection work'),img:'helper2',h:'stetsenko_ler'},
+ {t:T('Ноузворк','Nosework'),img:'nose_hall'}
 ];
+const igIcon='<svg class="igi" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>';
 const pagesHTML={
  'photographers':`<section class="band phead"><div class="wrap"><a class="back" href="#top">← ${T('На головну','Back to home')}</a><h1 class="words">${T('Фотографи','Photographers')}</h1>
   <p class="rv d2" style="font-size:20px">${T('Дякую фотографам, чиї роботи прикрашають цей сайт.','Thank you to the photographers whose work appears on this site.')}</p></div></section>
   ${photoBlocks.map((c,i)=>`<section class="pname stay"><h2 class="words">${c.t}</h2></section>
-  <section class="pbg${i%2?'':' right'}${c.port?' port':''}${c.cls||''}">${c.port||c.cls?`<img class="bgblur" src="img/${c.img}.jpg" alt="" loading="lazy">`:''}<img class="bgimg par" style="object-position:${fp[c.img]||'50% 50%'}" src="img/${c.img}.jpg" alt="" loading="lazy"><div class="panel ${i%2?'fl':'fr'}"><p style="font-size:18px">${T('Фото','Photo')}: <a href="https://www.instagram.com/${c.h}/" target="_blank" rel="noopener">@${c.h}</a></p><div class="btns"><a class="btn" href="https://www.instagram.com/${c.h}/" target="_blank" rel="noopener">Instagram</a></div></div></section>`).join('')}`,
+  <section class="pbg${(i+(c.flip||0))%2?'':' right'}${c.port?' port':''}${c.cls||''}">${c.port||c.cls?`<img class="bgblur" src="img/${c.img}.jpg" alt="" loading="lazy">`:''}<img class="bgimg par" style="object-position:${fp[c.img]||'50% 50%'}" src="img/${c.img}.jpg" alt="" loading="lazy">${c.h?`<div class="panel ${(i+(c.flip||0))%2?'fl':'fr'}"><p class="igl" style="font-size:18px">${c.lab||T('Фото','Photo')}: <a href="https://www.instagram.com/${c.h}/" target="_blank" rel="noopener">${igIcon}@${c.h}</a></p></div>`:''}</section>`).join('')}`,
  'about-me':`<section class="band phead"><div class="wrap"><a class="back" href="#about">← ${T('На головну','Back to home')}</a><h1 class="words">${T('Давайте знайомитися 😊','Let\'s get acquainted 😊')}</h1>
   <p class="rv d2" style="font-size:20px">${T('Я — Іра, професійна дог-тренерка та спортсменка.','I\'m Ira, a professional dog trainer and competitor.')}</p></div></section>
   ${aboutBlocks.map((c,i)=>`<section class="pname stay"><h2 class="words">${c.t}</h2></section>
