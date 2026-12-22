@@ -274,9 +274,6 @@ main .back{visibility:hidden}
 .hero .hname .nm{display:block;font:500 clamp(28px,3vw,40px)/1.1 Oswald,sans-serif;color:#fff;letter-spacing:.02em}
 .hero .hname .role{display:block;margin-top:6px;font-size:14px;letter-spacing:.18em;text-transform:uppercase}
 @media(max-width:600px){.pbg img[src*="prw_obed4"]{object-position:43% 50%!important}.pbg.tallm{min-height:max(92svh,860px)}}
-.js .svcgrid .wipe{transition:clip-path .8s cubic-bezier(.77,0,.18,1)}
-.js .svcgrid .wipe img{transition:transform 1.1s cubic-bezier(.16,1,.3,1)}
-.js .svcgrid .wipe.d1{transition-delay:.06s}.js .svcgrid .wipe.d2{transition-delay:.12s}.js .svcgrid .wipe.d3{transition-delay:.18s}
 .divider{height:8px;background:#fff}
 .aboutph::after{content:"";position:absolute;inset:0;background:#000;opacity:0;transition:opacity 1.2s ease;pointer-events:none;z-index:1}
 .aboutph:has(.rise.in)::after{opacity:.4}
@@ -420,7 +417,7 @@ const svc=[
  {img:'sportheel3',fp:'55% 50%',t:T('Спортивна підготовка','Sport training'),d:T('Слухняність (BH/VT, IBGH, IGP, SAR), слідова робота, підготовка до захисту.','Obedience (BH/VT, IBGH, IGP, SAR), tracking, protection preparation.')},
  {img:'sarsend',fp:'20% 50%',t:T('Пошуково-рятувальні тренування','Search and rescue'),d:T('Групові тренування SAR.','Group SAR training.')},
 ];
-$('svcgrid').innerHTML=svc.map((c,i)=>`<div class="it"><div class="wipe up d${i}"><img src="img/${c.img}.jpg" style="object-position:${c.fp||'50% 50%'}" alt="" loading="lazy"></div><div class="cap rv d${i+1}"><h3>${c.t}</h3><p>${c.d}</p></div></div>`).join('');
+$('svcgrid').innerHTML=svc.map((c,i)=>`<div class="it"><div class="sc d${i}"><img src="img/${c.img}.jpg" style="object-position:${c.fp||'50% 50%'}" alt="" loading="lazy"></div><div class="cap rv d${i+1}"><h3>${c.t}</h3><p>${c.d}</p></div></div>`).join('');
 
 const std=[[T('Одне заняття','One session'),T('офлайн або онлайн, + тиждень підтримки','in person or online, + a week of support'),'1500'],[T('Абонемент на 4 заняття','4-session pass'),T('дійсний 4 тижні','valid 4 weeks'),'5200'],[T('Абонемент на 8 занять','8-session pass'),T('дійсний 5 тижнів','valid 5 weeks'),'9800']];
 const cards=[
