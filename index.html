@@ -260,6 +260,7 @@ main .back{visibility:hidden}
 .rform .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .rform .btn{justify-self:start;cursor:pointer;font:inherit;font-weight:700}
 .rmsg{margin:0;min-height:1.5em}
+.rnote{margin:-4px 0 0;font-size:13px;color:var(--soft)}
 .rq small{display:block;margin-top:12px;color:var(--soft);font-size:14px}
 .js .svcgrid .cap{transition:opacity .45s ease,transform .55s cubic-bezier(.16,1,.3,1)}
 .js .svcgrid .cap:not(.in):not(.above){transform:translate3d(0,40px,0)}
@@ -338,7 +339,7 @@ if(performance.getEntriesByType('navigation')[0]?.type==='reload'){
       <a class="btn line" href="#prices"><span class="uk">Ціни</span><span class="en">Prices</span></a>
     </div>
   </div>
-  <div class="vid"><video src="img/hero.mp4" poster="img/hero-poster.jpg" autoplay muted loop playsinline aria-label="Iryna playing with Natsu in a sunny meadow"></video></div>
+  <div class="vid"><video id="herovid" poster="img/hero-poster.jpg" autoplay muted loop playsinline aria-label="Iryna playing with Natsu in a sunny meadow"></video><script>(function(v){v.src=matchMedia("(max-width:700px)").matches?"img/hero-m.mp4":"img/hero.mp4"})(document.getElementById("herovid"))</script></div>
   <span class="scrollhint"><span class="uk">Гортайте вниз</span><span class="en">Scroll down</span> ↓</span>
 </section>
 
@@ -357,7 +358,7 @@ if(performance.getEntriesByType('navigation')[0]?.type==='reload'){
   <span class="tag rv"><span class="uk">Скоро</span><span class="en">Coming soon</span></span>
   <h2 class="words"><span class="uk">Нові курси</span><span class="en">New courses</span></h2>
   <p class="rv d1"><span class="uk">Незабаром тут з'являться анонси моїх нових онлайн-курсів.</span><span class="en">Announcements of my new online courses will appear here soon.</span></p>
-  <div class="btns sc d2" style="justify-content:center"><a class="btn" href="https://www.instagram.com/your_k9_path/"><span class="uk">Стежити в Instagram</span><span class="en">Follow on Instagram</span></a></div>
+  <div class="btns sc d2" style="justify-content:center"><a class="btn" href="https://www.instagram.com/your_k9_path/" target="_blank" rel="noopener"><span class="uk">Стежити в Instagram</span><span class="en">Follow on Instagram</span></a></div>
 </div></section>
 
 <section class="aboutph" id="about">
@@ -380,6 +381,7 @@ if(performance.getEntriesByType('navigation')[0]?.type==='reload'){
     <label><span class="uk">Відгук</span><span class="en">Review</span><textarea name="text" rows="5" maxlength="2000" required></textarea></label>
     <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <button class="btn main" type="submit"><span class="uk">Надіслати</span><span class="en">Send</span></button>
+    <p class="rnote"><span class="uk">Надсилаючи відгук, ви погоджуєтеся, що ваше ім'я та текст відгуку будуть опубліковані на сайті.</span><span class="en">By sending a review, you agree that your name and review text will be published on the site.</span></p>
     <p class="rmsg" id="rmsg" aria-live="polite"></p>
   </form>
 </div></section>
@@ -391,9 +393,9 @@ if(performance.getEntriesByType('navigation')[0]?.type==='reload'){
     <p class="fl d1"><span class="uk">Розкажіть коротко про собаку і що хочете змінити. Заняття біля м. Деміївська, у парку ВДНГ, у Гнідині, з виїздом до вас або онлайн.</span><span class="en">Tell me briefly about your dog and what you'd like to work on. Sessions near Demiivska metro, in VDNH park, in Hnidyn, at your place or online.</span></p>
       </div>
   <div class="clinks">
-    <a class="fr" href="https://t.me/CallMeKimSuJi">Telegram</a>
-    <a class="fr d1" href="https://wa.me/380688073755">WhatsApp</a>
-    <a class="fr d2" href="https://www.instagram.com/your_k9_path/">Instagram · @your_k9_path</a>
+    <a class="fr" href="https://t.me/CallMeKimSuJi" target="_blank" rel="noopener">Telegram</a>
+    <a class="fr d1" href="https://wa.me/380688073755" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="fr d2" href="https://www.instagram.com/your_k9_path/" target="_blank" rel="noopener">Instagram · @your_k9_path</a>
   </div>
 </div></section>
 </main>
@@ -506,7 +508,7 @@ const pagesHTML={
   <section class="pname stay"><h2 class="words">${T('Райджу (Vivid Thunderstorm Raiju)','Raiju (Vivid Thunderstorm Raiju)')}</h2><p class="pars">Hype iz Gratsiano x Passion Di Villa Andrei</p></section>
   <section class="pbg port"><img class="bgblur" src="img/raiju_flowers.jpg" alt="" loading="lazy"><img class="bgimg par" style="object-position:50% 40%" src="img/raiju_flowers.jpg" alt="Raiju" loading="lazy"><div class="panel fl">
    <p style="font-size:18px">${T('Молода собака, що готується за основним напрямком — IGP, але вже встигла успішно спробувати свої сили в SAR F-V (пошук по сліду).','A young dog training for IGP as the main discipline, who has already successfully tried SAR F-V (tracking).')}</p>
-   <div class="btns"><a class="btn" href="https://t.me/thewayofraiju">The way of Raiju</a></div></div></section>
+   <div class="btns"><a class="btn" href="https://t.me/thewayofraiju" target="_blank" rel="noopener">The way of Raiju</a></div></div></section>
   <section class="band" style="text-align:center"><div class="wrap"><p class="rv" style="font-size:20px;margin-inline:auto">${T('Більше 5 років працюю для того, щоб допомогти власникам порозумітися з їхніми чотирилапими друзями, розкрити їх потенціал та відкрити їм дорогу у світ спорту.','For more than 5 years I have been helping owners understand their four-legged friends, unlock their potential and open the way into the world of dog sport.')}</p>
   <div class="btns sc d2" style="justify-content:center"><a class="btn main" href="#contact">${T('Записатися','Book a session')}</a></div></div></section>`
 
