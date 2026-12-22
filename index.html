@@ -27,6 +27,8 @@ p{margin:0 0 1em;max-width:60ch}
 /* nav */
 nav{position:fixed;inset:0 0 auto 0;z-index:10;display:flex;align-items:center;gap:22px;padding:14px max(5vw,16px);color:#fff;transition:background .3s,padding .3s}
 nav.solid{background:#0e0e0ef2;padding-block:8px}
+nav:not(.solid){background:linear-gradient(to bottom,#000000c4,#0000008a 65%,#00000000)}
+nav:not(.solid) a,nav:not(.solid) button{text-shadow:0 1px 6px #000c}
 nav .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:500 21px Oswald,sans-serif;margin-right:auto}
 nav .brand img{width:40px;height:40px;border-radius:50%}
 nav .links{display:flex;gap:24px}
@@ -376,6 +378,7 @@ if(performance.getEntriesByType('navigation')[0]?.type==='reload'){
 
 <main id="prices" class="view" hidden></main>
 <main id="sport" class="view" hidden></main>
+<footer><div class="wrap">© 2026 Your K9 Path</div></footer>
 
 
 <script>
