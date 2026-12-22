@@ -251,6 +251,9 @@ main .back{visibility:hidden}
 .courses{background:var(--blk);color:#fff;text-align:center}
 .courses p{margin-inline:auto;color:#ccc;font-size:18px}
 .courses .btn{color:#fff}
+.hero .hname{margin-bottom:18px}
+.hero .hname .nm{display:block;font:500 clamp(28px,3vw,40px)/1.1 Oswald,sans-serif;color:#fff;letter-spacing:.02em}
+.hero .hname .role{display:block;margin-top:6px;font-size:14px;letter-spacing:.18em;text-transform:uppercase}
 .divider{height:8px;background:#fff}
 .aboutph::after{content:"";position:absolute;inset:0;background:#000;opacity:0;transition:opacity 1.2s ease;pointer-events:none;z-index:1}
 .aboutph:has(.rise.in)::after{opacity:.4}
@@ -308,7 +311,7 @@ if(performance.getEntriesByType('navigation')[0]?.type==='reload'){
 <main id="home" class="view">
 <section class="hero" id="top">
   <div class="txt">
-    <span class="tag fl"><span class="uk">Ірина Швець · кінолог</span><span class="en">Iryna Shvets · dog trainer</span></span>
+    <span class="tag fl hname"><span class="nm"><span class="uk">Ірина Швець</span><span class="en">Iryna Shvets</span></span><span class="role">Dog trainer</span></span>
     <h1 class="words"><span class="uk">Ваш шлях разом починається тут</span><span class="en">Your path together starts here</span></h1>
     <p class="rv d2"><span class="uk">Побутова та спортивна слухняність, слідова робота, ноузворк. Офлайн у Києві та онлайн.</span><span class="en">Everyday and sport obedience, tracking, nosework. In person in Kyiv and online.</span></p>
     <div class="btns rv d3">
