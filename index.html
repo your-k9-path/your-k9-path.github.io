@@ -479,7 +479,7 @@ let anim=[];
 const watch=root=>{split(root);anim=[...document.querySelectorAll('.rv,.fl,.fr,.sc,.wipe,.words,.rise')];reveal()};
 function reveal(){const h=innerHeight;for(const el of anim){const r=el.getBoundingClientRect();if(!r.height)continue;
  if(el.classList.contains('rise')){const R=el.closest('.aboutph').getBoundingClientRect(),v=R.top<h*.75&&R.bottom>h*.3;if(v){const vt=Math.max(R.top,nav.getBoundingClientRect().bottom),vb=Math.min(R.bottom,h);el.style.top=Math.max(40,Math.min(R.height-40,(vt+vb)/2-R.top))+'px'}el.classList.toggle('in',v);el.classList.toggle('above',!v&&R.bottom<=h*.25);continue}
- const sg=el.closest('.svcgrid'),lim=sg?h*.12:(r.top+scrollY)<h*.5?0:h*.3,first=el.closest('.hero,.shero,.phead'),vis=(first||r.top<(sg?h*.98:h*.88))&&r.bottom>lim; // first-screen items show without scrolling
+ const sg=el.closest('.svcgrid'),hh=el.matches('#home h2.words'),lim=sg?h*.12:hh?h*.1:(r.top+scrollY)<h*.5?0:h*.3,first=el.closest('.hero,.shero,.phead'),vis=(first||r.top<(sg?h*.98:h*.88))&&r.bottom>lim; // first-screen items show without scrolling
  el.classList.toggle('in',vis);el.classList.toggle('above',!vis&&r.bottom<=lim)}}
 // parallax for images marked .par
 const pars=()=>document.querySelectorAll('.par');
