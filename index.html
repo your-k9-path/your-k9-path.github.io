@@ -260,6 +260,7 @@ main .back{visibility:hidden}
 @media(max-height:700px) and (max-width:600px){.hero .vid::before{background:linear-gradient(180deg,#0e0e0e66 0,#0e0e0e00 12%,#0e0e0ecc 32%,#0e0e0ef5 100%)}}
 .hero .hname .nm{display:block;font:500 clamp(28px,3vw,40px)/1.1 Oswald,sans-serif;color:#fff;letter-spacing:.02em}
 .hero .hname .role{display:block;margin-top:6px;font-size:14px;letter-spacing:.18em;text-transform:uppercase}
+@media(max-width:600px){.pbg img[src*="prw_obed4"]{object-position:50% 50%!important}}
 .divider{height:8px;background:#fff}
 .aboutph::after{content:"";position:absolute;inset:0;background:#000;opacity:0;transition:opacity 1.2s ease;pointer-events:none;z-index:1}
 .aboutph:has(.rise.in)::after{opacity:.4}
@@ -394,7 +395,7 @@ if(performance.getEntriesByType('navigation')[0]?.type==='reload'){
 {
 const T=(uk,en)=>`<span class="uk">${uk}</span><span class="en">${en}</span>`;
 const $=id=>document.getElementById(id);
-const fp={prw_obed2:'50% 62%',prw_obed3:'50% 35%',prw_nose:'52% 50%',prw_sport2:'50% 50%',prw_sar:'50% 40%',autumn1:'62% 45%',sit:'52% 55%',heel1:'62% 50%',sarcomp2:'45% 55%',bite2:'50% 45%',helper1:'72% 50%',heel2:'58% 50%'};
+const fp={prw_obed2:'50% 62%',prw_obed3:'50% 35%',prw_obed4:'40% 50%',prw_nose:'52% 50%',prw_sport2:'50% 50%',prw_sar:'50% 40%',autumn1:'62% 45%',sit:'52% 55%',heel1:'62% 50%',sarcomp2:'45% 55%',bite2:'50% 45%',helper1:'72% 50%',heel2:'58% 50%'};
 
 
 const svc=[
@@ -423,8 +424,8 @@ const extras=[
 ];
 const where=[[T('Деміївська','Demiivska'),T('біля станції метро','near the metro station')],[T('Парк ВДНГ','VDNH park'),T('Київ','Kyiv')],[T('Гнідин','Hnidyn'),T('Київська область','Kyiv region')],[T('Виїзд до вас','At your place'),T('Київ та область, за домовленістю','Kyiv and region, by arrangement')],[T('Онлайн','Online'),T('з будь-якої точки світу','from anywhere')]];
 const slides=['yellow','igp1','tug','look','sarforest','walk','igp2','stand','sarcomp'];
-const svcImg=['prw_obed3','prw_nose','prw_sport2','prw_sar'];
-const svcSide=[' right port',' right narrow',' right narrow xnarrow',' narrow'];
+const svcImg=['prw_obed4','prw_nose','prw_sport2','prw_sar'];
+const svcSide=[' right narrow xnarrow',' right narrow',' right narrow xnarrow',' narrow'];
 const steps=[[T('Напишіть мені','Message me'),T('у Telegram, WhatsApp або Instagram. Розкажіть про собаку і що хочете змінити.','on Telegram, WhatsApp or Instagram. Tell me about your dog and your goals.')],
  [T('Заняття','The session'),T('офлайн на одній з локацій, з виїздом до вас або онлайн.','in person at one of the locations, at your place, or online.')],
  [T('Тиждень підтримки','A week of support'),T('після заняття я на зв\'язку в месенджері, щоб відповісти на питання.','after the session I stay in touch by messenger to answer questions.')],
