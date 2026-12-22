@@ -287,6 +287,10 @@ main .back{visibility:hidden}
 .pbg.ptop{align-items:flex-start!important;justify-content:center}.pbg.ptop .panel{width:auto!important;max-width:68%}
 @media(max-width:860px){.pbg.ptop{justify-content:flex-start}.pbg.ptop .panel{margin-left:12%}.pbg.ptop .panel p{font-size:14px!important}}
 @media(max-width:360px){.pbg.ptop .panel{margin-left:4%;max-width:none!important;padding:7px 10px}.pbg.ptop .igl,.pbg.ptop .igl *{flex-wrap:nowrap;white-space:nowrap;overflow-wrap:normal}.pbg.ptop .panel{width:max-content!important}.pbg.ptop .panel p{font-size:12.5px!important}.pbg.ptop .igi{width:16px;height:16px}}
+.pbg .panel.pfit{width:340px!important;max-width:100%!important;padding:16px 14px!important;margin-left:0}
+.pbg .panel.pfit p.igl{margin:0!important;line-height:1.5!important}.pbg .panel.pfit .igl{justify-content:center;flex-wrap:nowrap!important;white-space:nowrap}.pbg .panel.pfit .igl *{white-space:nowrap;overflow-wrap:normal!important;flex:none}
+@media(max-width:860px){.pbg .panel.pfit{width:250px!important;padding:11px 10px!important}.pbg .panel.pfit p.igl{font-size:12.5px!important}.pbg .panel.pfit .igi{width:17px;height:17px}.pbg.ptop .panel.pfit{margin-left:2%}}
+@media(max-width:360px){.pbg .panel.pfit{width:222px!important;padding:9px 8px!important}.pbg .panel.pfit p.igl{font-size:11px!important}.pbg .panel.pfit .igi{width:15px;height:15px}.pbg.ptop .panel.pfit{margin-left:1%}}
 /* photographers: Mihkel Rikas photo keeps handler, dog and signature in view */
 .pbg.rk .bgblur,.pbg.rkp .bgblur{display:none}
 @media(min-width:861px){.pbg.rk{align-items:flex-end}.pbg.rk .bgimg{top:0;height:100%;object-position:50% 100%!important}.pbg.rk .panel{width:min(30%,380px)}}
@@ -527,7 +531,7 @@ const pagesHTML={
  'photographers':`<section class="band phead"><div class="wrap"><a class="back" href="#top">← ${T('На головну','Back to home')}</a><h1 class="words">${T('Фотографи','Photographers')}</h1>
   <p class="rv d2" style="font-size:20px">${T('Дякую фотографам, чиї роботи прикрашають цей сайт.','Thank you to the photographers whose work appears on this site.')}</p></div></section>
   ${photoBlocks.map((c,i)=>`<section class="pname stay"><h2 class="words">${c.t}</h2></section>
-  <section class="pbg${(i+(c.flip||0))%2?'':' right'}${c.port?' port':''}${c.cls||''}">${c.port||c.cls?`<img class="bgblur" src="img/${c.img}.jpg" alt="" loading="lazy">`:''}<img class="bgimg par" style="object-position:${fp[c.img]||'50% 50%'}" src="img/${c.img}.jpg" alt="" loading="lazy">${c.h?`<div class="panel ${(i+(c.flip||0))%2?'fl':'fr'}"><p class="igl" style="font-size:18px"><a href="https://www.instagram.com/${c.h}/" target="_blank" rel="noopener">${igIcon}<span>@${c.h.replace(/_/g,'_<wbr>')}</span></a></p></div>`:''}</section>`).join('')}`,
+  <section class="pbg${(i+(c.flip||0))%2?'':' right'}${c.port?' port':''}${c.cls||''}">${c.port||c.cls?`<img class="bgblur" src="img/${c.img}.jpg" alt="" loading="lazy">`:''}<img class="bgimg par" style="object-position:${fp[c.img]||'50% 50%'}" src="img/${c.img}.jpg" alt="" loading="lazy">${c.h?`<div class="panel pfit ${(i+(c.flip||0))%2?'fl':'fr'}"><p class="igl" style="font-size:18px"><a href="https://www.instagram.com/${c.h}/" target="_blank" rel="noopener">${igIcon}<span>@${c.h.replace(/_/g,'_<wbr>')}</span></a></p></div>`:''}</section>`).join('')}`,
  'about-me':`<section class="band phead"><div class="wrap"><a class="back" href="#about">← ${T('На головну','Back to home')}</a><h1 class="words">${T('Давайте знайомитися 😊','Let\'s get acquainted 😊')}</h1>
   <p class="rv d2" style="font-size:20px">${T('Я — Іра, професійна дог-тренерка та спортсменка.','I\'m Ira, a professional dog trainer and competitor.')}</p></div></section>
   ${aboutBlocks.map((c,i)=>`<section class="pname stay"><h2 class="words">${c.t}</h2></section>
