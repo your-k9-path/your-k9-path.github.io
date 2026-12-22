@@ -287,10 +287,13 @@ main .back{visibility:hidden}
 .pbg.ptop{align-items:flex-start!important;justify-content:center}.pbg.ptop .panel{width:auto!important;max-width:68%}
 @media(max-width:860px){.pbg.ptop{justify-content:flex-start}.pbg.ptop .panel{margin-left:12%}.pbg.ptop .panel p{font-size:14px!important}}
 @media(max-width:360px){.pbg.ptop .panel{margin-left:4%;max-width:none!important;padding:7px 10px}.pbg.ptop .igl,.pbg.ptop .igl *{flex-wrap:nowrap;white-space:nowrap;overflow-wrap:normal}.pbg.ptop .panel{width:max-content!important}.pbg.ptop .panel p{font-size:12.5px!important}.pbg.ptop .igi{width:16px;height:16px}}
-.pbg .panel.pfit{width:340px!important;max-width:100%!important;padding:16px 14px!important;margin-left:0}
+.pbg .panel.pfit{width:400px!important;max-width:100%!important;padding:24px 16px!important;margin-left:0}
 .pbg .panel.pfit p.igl{margin:0!important;line-height:1.5!important}.pbg .panel.pfit .igl{justify-content:center;flex-wrap:nowrap!important;white-space:nowrap}.pbg .panel.pfit .igl *{white-space:nowrap;overflow-wrap:normal!important;flex:none}
-@media(max-width:860px){.pbg .panel.pfit{width:250px!important;padding:11px 10px!important}.pbg .panel.pfit p.igl{font-size:12.5px!important}.pbg .panel.pfit .igi{width:17px;height:17px}.pbg.ptop .panel.pfit{margin-left:2%}}
-@media(max-width:360px){.pbg .panel.pfit{width:222px!important;padding:9px 8px!important}.pbg .panel.pfit p.igl{font-size:11px!important}.pbg .panel.pfit .igi{width:15px;height:15px}.pbg.ptop .panel.pfit{margin-left:1%}}
+@media(max-width:860px){.pbg .panel.pfit{width:274px!important;padding:16px 10px!important}.pbg .panel.pfit p.igl{font-size:12.5px!important}.pbg .panel.pfit .igi{width:17px;height:17px}.pbg.ptop .panel.pfit{margin-left:0}}
+@media(max-width:360px){.pbg .panel.pfit{width:236px!important;padding:13px 8px!important}.pbg .panel.pfit p.igl{font-size:11px!important}.pbg .panel.pfit .igi{width:15px;height:15px}.pbg.ptop .panel.pfit{margin-left:0}}
+@media(min-width:861px){.pbg.ptopd{align-items:flex-start!important;justify-content:center}}
+.pbg.ptopd .bgblur{display:none}
+@media(max-width:860px){.pbg.ptop{align-items:flex-end!important}} /* phones: credit at the bottom, clear of the face */
 /* photographers: Mihkel Rikas photo keeps handler, dog and signature in view */
 .pbg.rk .bgblur,.pbg.rkp .bgblur{display:none}
 @media(min-width:861px){.pbg.rk{align-items:flex-end}.pbg.rk .bgimg{top:0;height:100%;object-position:50% 100%!important}.pbg.rk .panel{width:min(30%,380px)}}
@@ -502,7 +505,7 @@ let anim=[];
 const watch=root=>{split(root);anim=[...document.querySelectorAll('.rv,.fl,.fr,.sc,.wipe,.words,.rise')];reveal()};
 function reveal(){const h=innerHeight;for(const el of anim){const r=el.getBoundingClientRect();if(!r.height)continue;
  if(el.classList.contains('rise')){const R=el.closest('.aboutph').getBoundingClientRect(),v=R.top<h*.75&&R.bottom>h*.3;if(v){const vt=Math.max(R.top,nav.getBoundingClientRect().bottom),vb=Math.min(R.bottom,h);el.style.top=Math.max(40,Math.min(R.height-40,(vt+vb)/2-R.top))+'px'}el.classList.toggle('in',v);el.classList.toggle('above',!v&&R.bottom<=h*.25);continue}
- const sg=el.closest('.svcgrid'),hh=el.matches('#home h2.words'),lim=el.closest('.ptop')?0:sg?h*.12:hh?h*.1:(r.top+scrollY)<h*.5?0:h*.3,first=el.closest('.hero,.shero,.phead'),vis=(first||r.top<(sg?h*.98:h*.88))&&r.bottom>lim; // first-screen items show without scrolling
+ const sg=el.closest('.svcgrid'),hh=el.matches('#home h2.words'),lim=el.closest('.ptop,.ptopd')?0:sg?h*.12:hh?h*.1:(r.top+scrollY)<h*.5?0:h*.3,first=el.closest('.hero,.shero,.phead'),vis=(first||r.top<(sg?h*.98:h*.88))&&r.bottom>lim; // first-screen items show without scrolling
  el.classList.toggle('in',vis);el.classList.toggle('above',!vis&&r.bottom<=lim)}}
 // parallax for images marked .par
 const pars=()=>document.querySelectorAll('.par');
@@ -524,7 +527,8 @@ const photoBlocks=[
  {t:'FMBB 2025',img:'sarcomp2',h:'megantimmermans_photography'},
  {t:T('Чемпіонат світу 2026','World Championship 2026'),img:'track_rikos1',h:'mihkelrikas',cls:' rk'},
  {t:T('Захисна робота','Protection work'),img:'helper2',h:'stetsenko_ler',cls:' rkp ptop'},
- {t:T('Ноузворк','Nosework'),img:'nose_hall'}
+ {t:T('Осінні фото','Autumn photos'),img:'prw_obed4',h:'yasia_photo',cls:' ptopd'},
+ {t:T('Ноузворк','Nosework'),img:'nose_carkim',cls:' rkp'}
 ];
 const igIcon='<svg class="igi" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>';
 const pagesHTML={
