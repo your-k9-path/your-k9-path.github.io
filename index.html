@@ -530,7 +530,7 @@ $('rform').addEventListener('submit',e=>{e.preventDefault();const f=e.target,m=$
  if(!f.name.value.trim()||!f.text.value.trim()){m.textContent=uk?"Будь ласка, вкажіть ім'я і текст відгуку.":'Please enter your name and review.';return}
  if(!REVIEWS_URL){m.textContent=uk?'Форма ще не підключена.':'The form is not connected yet.';return}
  const b=f.querySelector('button');b.disabled=true;
- fetch(REVIEWS_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(f))}).then(()=>{f.reset();m.textContent=uk?"Дякую! Відгук з'явиться на сайті після перевірки.":'Thank you! Your review will appear after it is checked.'}).catch(()=>{m.textContent=uk?'Не вдалося надіслати. Спробуйте ще раз.':'Could not send. Please try again.'}).finally(()=>b.disabled=false)});
+ fetch(REVIEWS_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(f))}).then(()=>{f.reset();m.textContent=uk?"Дякую! Відгук з'явиться на сайті зовсім скоро.":'Thank you! Your review will appear on the site very soon.'}).catch(()=>{m.textContent=uk?'Не вдалося надіслати. Спробуйте ще раз.':'Could not send. Please try again.'}).finally(()=>b.disabled=false)});
 const nav=$('nav'),menu=$('menu');
 const tt=document.createElement('button');tt.id='totop';tt.setAttribute('aria-label','Нагору / Back to top');tt.textContent='↑';tt.onclick=()=>scrollTo({top:0,behavior:'smooth'});document.body.appendChild(tt);
 function onScroll(){tt.classList.toggle('on',scrollY>innerHeight*.8);nav.classList.toggle('solid',scrollY>40||home.hidden);if(bb.classList.contains('on'))bb.style.top=nav.getBoundingClientRect().bottom+'px';if(!tick){tick=true;requestAnimationFrame(()=>{para();reveal()})}}
