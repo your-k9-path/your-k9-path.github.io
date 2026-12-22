@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://your-k9-path.github.io/sitemap.xml
