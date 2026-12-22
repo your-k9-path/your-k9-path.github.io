@@ -140,7 +140,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--or);outline-offset:
 .clinks a{display:flex;justify-content:space-between;align-items:center;min-height:56px;border-bottom:1px solid #333;text-decoration:none;font-weight:600;font-size:18px}
 .clinks a:hover{color:var(--or)}
 .clinks a::after{content:"→";color:var(--or)}
-footer a{color:#bdbdbd;text-decoration:underline;text-underline-offset:3px}footer a:hover{color:#fff}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-right:48px}footer a{color:#bdbdbd;text-decoration:underline;text-underline-offset:3px}footer a:hover{color:#fff}
 footer{background:var(--blk);color:#8d8d8d;font-size:13.5px;padding:20px max(5vw,16px) 28px;border-top:1px solid #222}
 
 /* sport view */
@@ -419,7 +419,7 @@ if(performance.getEntriesByType('navigation')[0]?.type==='reload'){
 
 <main id="prices" class="view" hidden></main>
 <main id="sport" class="view" hidden></main>
-<footer><div class="wrap">© 2026 Your K9 Path · <a href="#photographers"><span class="uk">Фотографи</span><span class="en">Photographers</span></a></div></footer>
+<footer><div class="wrap"><span>© 2026 Your K9 Path</span><a href="#photographers"><span class="uk">Фотографи</span><span class="en">Photographers</span></a></div></footer>
 
 
 <dialog id="revdlg"><button type="button" class="rclose" aria-label="Close">×</button><small></small><div class="rdtx"></div></dialog>
@@ -515,7 +515,7 @@ const aboutBlocks=[
  {t:T('Емоційна комунікація','Emotional communication'),img:'about_emo',port:1,d:T('Минулого року отримала статус сертифікованого інструктора програми емоційної комунікації з собаками Мії Скогстер та продовжую відточування своїх навичок під її наставництвом.','Last year I became a certified instructor of Mia Skogster\'s emotional communication with dogs programme, and I keep refining my skills under her mentorship.')}
 ];
 const photoBlocks=[
- {t:T('Схід сонця','Sunrise'),img:'aboutball',flip:1,h:'o_v_ivanova',lab:T('Фото та відео','Photo and video')},
+ {t:T('Схід сонця','Sunrise'),img:'aboutball',flip:1,h:'o_v_ivanova'},
  {t:T('Слідова робота','Tracking'),img:'trackwide',h:'ann.vinnyk_photo',cls:' rkp'},
  {t:'FMBB 2025',img:'sarcomp2',h:'megantimmermans_photography'},
  {t:T('Чемпіонат світу 2026','World Championship 2026'),img:'track_rikos1',h:'mihkelrikas',cls:' rk'},
@@ -527,7 +527,7 @@ const pagesHTML={
  'photographers':`<section class="band phead"><div class="wrap"><a class="back" href="#top">← ${T('На головну','Back to home')}</a><h1 class="words">${T('Фотографи','Photographers')}</h1>
   <p class="rv d2" style="font-size:20px">${T('Дякую фотографам, чиї роботи прикрашають цей сайт.','Thank you to the photographers whose work appears on this site.')}</p></div></section>
   ${photoBlocks.map((c,i)=>`<section class="pname stay"><h2 class="words">${c.t}</h2></section>
-  <section class="pbg${(i+(c.flip||0))%2?'':' right'}${c.port?' port':''}${c.cls||''}">${c.port||c.cls?`<img class="bgblur" src="img/${c.img}.jpg" alt="" loading="lazy">`:''}<img class="bgimg par" style="object-position:${fp[c.img]||'50% 50%'}" src="img/${c.img}.jpg" alt="" loading="lazy">${c.h?`<div class="panel ${(i+(c.flip||0))%2?'fl':'fr'}"><p class="igl" style="font-size:18px"><span>${c.lab||T('Фото','Photo')}:</span><a href="https://www.instagram.com/${c.h}/" target="_blank" rel="noopener">${igIcon}<span>@${c.h.replace(/_/g,'_<wbr>')}</span></a></p></div>`:''}</section>`).join('')}`,
+  <section class="pbg${(i+(c.flip||0))%2?'':' right'}${c.port?' port':''}${c.cls||''}">${c.port||c.cls?`<img class="bgblur" src="img/${c.img}.jpg" alt="" loading="lazy">`:''}<img class="bgimg par" style="object-position:${fp[c.img]||'50% 50%'}" src="img/${c.img}.jpg" alt="" loading="lazy">${c.h?`<div class="panel ${(i+(c.flip||0))%2?'fl':'fr'}"><p class="igl" style="font-size:18px"><a href="https://www.instagram.com/${c.h}/" target="_blank" rel="noopener">${igIcon}<span>@${c.h.replace(/_/g,'_<wbr>')}</span></a></p></div>`:''}</section>`).join('')}`,
  'about-me':`<section class="band phead"><div class="wrap"><a class="back" href="#about">← ${T('На головну','Back to home')}</a><h1 class="words">${T('Давайте знайомитися 😊','Let\'s get acquainted 😊')}</h1>
   <p class="rv d2" style="font-size:20px">${T('Я — Іра, професійна дог-тренерка та спортсменка.','I\'m Ira, a professional dog trainer and competitor.')}</p></div></section>
   ${aboutBlocks.map((c,i)=>`<section class="pname stay"><h2 class="words">${c.t}</h2></section>
